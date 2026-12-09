@@ -1,1 +1,317 @@
-a
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER SLOT</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0c0c0e;
+    color: #f2f2f2;
+    font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .machine { width: 100%; max-width: 520px; }
+  .title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-align: center;
+    padding: 12px 0 4px;
+  }
+  .title .accent { color: #e8b93c; }
+  .sub { text-align: center; color: #8a8a8f; font-size: 12px; letter-spacing: 2px; padding-bottom: 16px; }
+
+  .reels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    background: #16161a;
+    border: 1px solid #333338;
+    padding: 16px;
+  }
+  .reel {
+    background: #f5f2ea;
+    color: #141416;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    font-weight: 800;
+    overflow: hidden;
+    user-select: none;
+  }
+  .reel.seven { color: #c8102e; }
+  .reel.bar { font-size: 34px; letter-spacing: 1px; background: #141416; color: #f5f2ea; }
+
+  .message {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e8b93c;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .stat {
+    background: #16161a;
+    border: 1px solid #333338;
+    padding: 10px 12px;
+  }
+  .stat .label { font-size: 11px; color: #8a8a8f; letter-spacing: 1px; }
+  .stat .value { font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .stat .value .unit { font-size: 12px; color: #8a8a8f; font-weight: 400; margin-left: 4px; }
+
+  .bets { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .bet-btn {
+    background: #1d1d21;
+    color: #f2f2f2;
+    border: 1px solid #333338;
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .bet-btn.active { background: #e8b93c; color: #141416; border-color: #e8b93c; }
+
+  .spin {
+    width: 100%;
+    margin-top: 8px;
+    background: #f2f2f2;
+    color: #141416;
+    border: 1px solid #f2f2f2;
+    padding: 16px 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .spin:disabled { background: #3a3a40; border-color: #3a3a40; color: #8a8a8f; cursor: default; }
+
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .sub-btn {
+    flex: 1;
+    background: #1d1d21;
+    color: #c9c9cd;
+    border: 1px solid #333338;
+    padding: 9px 0;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .paytable {
+    margin-top: 16px;
+    border: 1px solid #333338;
+    background: #16161a;
+    padding: 12px 16px;
+  }
+  .paytable .head { font-size: 12px; color: #8a8a8f; letter-spacing: 2px; padding-bottom: 8px; }
+  .paytable table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .paytable td { padding: 4px 0; }
+  .paytable td:last-child { text-align: right; font-weight: 800; }
+  .paytable .combo { letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div class="machine">
+  <div class="title">SUPER <span class="accent">SLOT</span></div>
+  <div class="sub">3 REEL SLOT MACHINE</div>
+
+  <div class="reels">
+    <div class="reel" id="reel0">7</div>
+    <div class="reel" id="reel1">7</div>
+    <div class="reel" id="reel2">7</div>
+  </div>
+
+  <div class="message" id="message"></div>
+
+  <div class="panel">
+    <div class="stat"><div class="label">コイン</div><div class="value" id="coins">0</div></div>
+    <div class="stat"><div class="label">ベット</div><div class="value" id="betView">10</div></div>
+    <div class="stat"><div class="label">当たり</div><div class="value" id="winView">0</div></div>
+  </div>
+
+  <div class="bets">
+    <button class="bet-btn active" data-bet="10">10</button>
+    <button class="bet-btn" data-bet="50">50</button>
+    <button class="bet-btn" data-bet="100">100</button>
+  </div>
+
+  <button class="spin" id="spinBtn">SPIN</button>
+
+  <div class="row">
+    <button class="sub-btn" id="chargeBtn">+1000 チャージ</button>
+    <button class="sub-btn" id="soundBtn">サウンド ON</button>
+  </div>
+
+  <div class="paytable">
+    <div class="head">配当（ベットの倍率）</div>
+    <table>
+      <tr><td class="combo">7 7 7</td><td>×50</td></tr>
+      <tr><td class="combo">BAR BAR BAR</td><td>×20</td></tr>
+      <tr><td class="combo">◆ ◆ ◆</td><td>×12</td></tr>
+      <tr><td class="combo">♥ ♥ ♥</td><td>×10</td></tr>
+      <tr><td class="combo">♠ ♠ ♠</td><td>×8</td></tr>
+      <tr><td class="combo">♣ ♣ ♣</td><td>×6</td></tr>
+      <tr><td class="combo">どれか2つ一致</td><td>×2</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+const SYMBOLS = [
+  { id: "seven", text: "7", weight: 1 },
+  { id: "bar", text: "BAR", weight: 2 },
+  { id: "dia", text: "◆", weight: 3 },
+  { id: "heart", text: "♥", weight: 4 },
+  { id: "spade", text: "♠", weight: 5 },
+  { id: "club", text: "♣", weight: 6 }
+];
+const PAY3 = { seven: 50, bar: 20, dia: 12, heart: 10, spade: 8, club: 6 };
+const SAVE_KEY = "super-slot-v1";
+
+let coins = 1000;
+let bet = 10;
+let spinning = false;
+let soundOn = true;
+let audioCtx = null;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+  if (saved && typeof saved.coins === "number") coins = saved.coins;
+} catch (e) {}
+
+const reelEls = [document.getElementById("reel0"), document.getElementById("reel1"), document.getElementById("reel2")];
+const coinsEl = document.getElementById("coins");
+const betViewEl = document.getElementById("betView");
+const winViewEl = document.getElementById("winView");
+const messageEl = document.getElementById("message");
+const spinBtn = document.getElementById("spinBtn");
+
+function save() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ coins: coins })); } catch (e) {}
+}
+function render() {
+  coinsEl.textContent = coins.toLocaleString("ja-JP");
+  betViewEl.textContent = bet;
+}
+function pickSymbol() {
+  const total = SYMBOLS.reduce((s, x) => s + x.weight, 0);
+  let r = Math.random() * total;
+  for (const s of SYMBOLS) { r -= s.weight; if (r <= 0) return s; }
+  return SYMBOLS[SYMBOLS.length - 1];
+}
+function setReel(i, sym) {
+  const el = reelEls[i];
+  el.textContent = sym.text;
+  el.className = "reel" + (sym.id === "seven" ? " seven" : "") + (sym.id === "bar" ? " bar" : "");
+}
+function beep(freq, dur, delay, type, vol) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime + (delay || 0);
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || "square";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol || 0.05, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur);
+  } catch (e) {}
+}
+function stopSound() { beep(220, 0.06, 0, "square", 0.06); }
+function winSound(big) {
+  const notes = big ? [523, 659, 784, 1047, 784, 1047, 1319] : [523, 659, 784, 1047];
+  notes.forEach((f, i) => beep(f, 0.14, i * 0.09, "square", 0.05));
+}
+
+document.querySelectorAll(".bet-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (spinning) return;
+    bet = parseInt(btn.dataset.bet, 10);
+    document.querySelectorAll(".bet-btn").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+document.getElementById("chargeBtn").addEventListener("click", () => {
+  coins += 1000;
+  save(); render();
+  messageEl.textContent = "1000 コインチャージ";
+});
+
+const soundBtn = document.getElementById("soundBtn");
+soundBtn.addEventListener("click", () => {
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? "サウンド ON" : "サウンド OFF";
+});
+
+spinBtn.addEventListener("click", () => {
+  if (spinning) return;
+  if (coins < bet) { messageEl.textContent = "コインが足りない。チャージしてね"; return; }
+  spinning = true;
+  spinBtn.disabled = true;
+  coins -= bet;
+  winViewEl.textContent = "0";
+  messageEl.textContent = "";
+  render();
+
+  const results = [pickSymbol(), pickSymbol(), pickSymbol()];
+  const timers = [];
+  reelEls.forEach((el, i) => {
+    timers.push(setInterval(() => setReel(i, SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]), 60));
+  });
+
+  [900, 1400, 1900].forEach((ms, i) => {
+    setTimeout(() => {
+      clearInterval(timers[i]);
+      setReel(i, results[i]);
+      stopSound();
+      if (i === 2) finish(results);
+    }, ms);
+  });
+});
+
+function finish(results) {
+  spinning = false;
+  spinBtn.disabled = false;
+  const ids = results.map(r => r.id);
+  let mult = 0;
+  if (ids[0] === ids[1] && ids[1] === ids[2]) mult = PAY3[ids[0]];
+  else if (ids[0] === ids[1] || ids[1] === ids[2] || ids[0] === ids[2]) mult = 2;
+  const win = bet * mult;
+  winViewEl.textContent = win.toLocaleString("ja-JP");
+  if (win > 0) {
+    coins += win;
+    messageEl.textContent = mult >= 50 ? "JACKPOT! +" + win.toLocaleString("ja-JP") : "当たり +" + win.toLocaleString("ja-JP");
+    winSound(mult >= 20);
+  } else {
+    messageEl.textContent = "はずれ";
+  }
+  save(); render();
+}
+
+render();
+</script>
+</body>
+</html>
