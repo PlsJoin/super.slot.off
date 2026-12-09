@@ -51,6 +51,20 @@
   .reel.seven { color: #c8102e; }
   .reel.bar { font-size: 34px; letter-spacing: 1px; background: #141416; color: #f5f2ea; }
 
+  .stops { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .stop-btn {
+    background: #c8102e;
+    color: #fff;
+    border: 1px solid #c8102e;
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .stop-btn:disabled { background: #2a2a2f; border-color: #2a2a2f; color: #66666c; cursor: default; }
+
   .message {
     height: 32px;
     display: flex;
@@ -139,6 +153,12 @@
     <div class="reel" id="reel0">7</div>
     <div class="reel" id="reel1">7</div>
     <div class="reel" id="reel2">7</div>
+  </div>
+
+  <div class="stops">
+    <button class="stop-btn" id="stop0" disabled>STOP</button>
+    <button class="stop-btn" id="stop1" disabled>STOP</button>
+    <button class="stop-btn" id="stop2" disabled>STOP</button>
   </div>
 
   <div class="message" id="message"></div>
@@ -266,6 +286,26 @@ soundBtn.addEventListener("click", () => {
   soundBtn.textContent = soundOn ? "サウンド ON" : "サウンド OFF";
 });
 
+let spinResults = null;
+let spinTimers = [null, null, null];
+let stoppedCount = 0;
+
+const stopBtns = [document.getElementById("stop0"), document.getElementById("stop1"), document.getElementById("stop2")];
+
+function stopReel(i) {
+  if (!spinning || spinTimers[i] === null) return;
+  clearInterval(spinTimers[i]);
+  spinTimers[i] = null;
+  setReel(i, spinResults[i]);
+  stopBtns[i].disabled = true;
+  stopSound();
+  stoppedCount++;
+  if (stoppedCount === 3) finish(spinResults);
+}
+
+stopBtns.forEach((btn, i) => btn.addEventListener("click", () => stopReel(i)));
+reelEls.forEach((el, i) => el.addEventListener("click", () => stopReel(i)));
+
 spinBtn.addEventListener("click", () => {
   if (spinning) return;
   if (coins < bet) { messageEl.textContent = "コインが足りない。チャージしてね"; return; }
@@ -276,19 +316,11 @@ spinBtn.addEventListener("click", () => {
   messageEl.textContent = "";
   render();
 
-  const results = [pickSymbol(), pickSymbol(), pickSymbol()];
-  const timers = [];
+  spinResults = [pickSymbol(), pickSymbol(), pickSymbol()];
+  stoppedCount = 0;
   reelEls.forEach((el, i) => {
-    timers.push(setInterval(() => setReel(i, SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]), 60));
-  });
-
-  [900, 1400, 1900].forEach((ms, i) => {
-    setTimeout(() => {
-      clearInterval(timers[i]);
-      setReel(i, results[i]);
-      stopSound();
-      if (i === 2) finish(results);
-    }, ms);
+    spinTimers[i] = setInterval(() => setReel(i, SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]), 60);
+    stopBtns[i].disabled = false;
   });
 });
 
