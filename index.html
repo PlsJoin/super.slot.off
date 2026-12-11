@@ -8,8 +8,12 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    background: #0c0c0e;
-    color: #f2f2f2;
+    background:
+      radial-gradient(600px 400px at 15% 10%, rgba(232,185,60,.55), transparent 60%),
+      radial-gradient(700px 500px at 85% 20%, rgba(200,16,46,.50), transparent 60%),
+      radial-gradient(800px 600px at 50% 95%, rgba(40,90,220,.55), transparent 60%),
+      #0c0c12;
+    color: #f5f5f7;
     font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
     display: flex;
     align-items: center;
@@ -24,20 +28,36 @@
     letter-spacing: 4px;
     text-align: center;
     padding: 12px 0 4px;
+    text-shadow: 0 2px 18px rgba(0,0,0,.45);
   }
-  .title .accent { color: #e8b93c; }
-  .sub { text-align: center; color: #8a8a8f; font-size: 12px; letter-spacing: 2px; padding-bottom: 16px; }
+  .title .accent { color: #ffd75e; }
+  .sub { text-align: center; color: rgba(255,255,255,.65); font-size: 12px; letter-spacing: 2px; padding-bottom: 16px; }
+
+  .glass {
+    background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 45%, rgba(255,255,255,.12));
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 22px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.55),
+      inset 0 -12px 24px rgba(255,255,255,.06),
+      0 18px 40px rgba(0,0,0,.35);
+  }
 
   .reels {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 8px;
-    background: #16161a;
-    border: 1px solid #333338;
     padding: 16px;
   }
   .reel {
-    background: #f5f2ea;
+    background: linear-gradient(165deg, rgba(255,255,255,.85), rgba(255,255,255,.45));
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -14px 22px rgba(0,0,0,.10), 0 8px 20px rgba(0,0,0,.25);
     color: #141416;
     height: 128px;
     display: flex;
@@ -47,23 +67,30 @@
     font-weight: 800;
     overflow: hidden;
     user-select: none;
+    cursor: pointer;
   }
   .reel.seven { color: #c8102e; }
-  .reel.bar { font-size: 34px; letter-spacing: 1px; background: #141416; color: #f5f2ea; }
+  .reel.bar { font-size: 34px; letter-spacing: 1px; background: linear-gradient(165deg, rgba(30,30,38,.85), rgba(10,10,16,.65)); color: #f5f2ea; border-color: rgba(255,255,255,.35); }
+
+  button { font-family: inherit; cursor: pointer; transition: transform .35s cubic-bezier(.34,1.8,.4,1), filter .2s; }
+  button:active:not(:disabled) { transform: scale(1.06); }
+  button:hover:not(:disabled) { filter: brightness(1.12); }
 
   .stops { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
   .stop-btn {
-    background: #c8102e;
+    background: linear-gradient(160deg, rgba(255,90,110,.75), rgba(200,16,46,.55));
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
     color: #fff;
-    border: 1px solid #c8102e;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 24px rgba(200,16,46,.35);
     padding: 12px 0;
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 2px;
-    cursor: pointer;
-    font-family: inherit;
   }
-  .stop-btn:disabled { background: #2a2a2f; border-color: #2a2a2f; color: #66666c; cursor: default; }
+  .stop-btn:disabled { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.18); color: rgba(255,255,255,.35); box-shadow: none; cursor: default; }
 
   .message {
     height: 32px;
@@ -73,71 +100,68 @@
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 1px;
-    color: #e8b93c;
+    color: #ffd75e;
+    text-shadow: 0 1px 10px rgba(0,0,0,.5);
   }
 
-  .panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .stat {
-    background: #16161a;
-    border: 1px solid #333338;
-    padding: 10px 12px;
-  }
-  .stat .label { font-size: 11px; color: #8a8a8f; letter-spacing: 1px; }
+  .panel { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .stat { padding: 10px 14px; border-radius: 16px; }
+  .stat .label { font-size: 11px; color: rgba(255,255,255,.65); letter-spacing: 1px; }
   .stat .value { font-size: 26px; font-weight: 800; line-height: 1.2; }
-  .stat .value .unit { font-size: 12px; color: #8a8a8f; font-weight: 400; margin-left: 4px; }
 
   .bets { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
   .bet-btn {
-    background: #1d1d21;
-    color: #f2f2f2;
-    border: 1px solid #333338;
+    background: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    color: #f5f5f7;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
     padding: 10px 0;
     font-size: 16px;
     font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
   }
-  .bet-btn.active { background: #e8b93c; color: #141416; border-color: #e8b93c; }
+  .bet-btn.active {
+    background: linear-gradient(160deg, rgba(255,215,94,.85), rgba(232,185,60,.55));
+    color: #241a00;
+    border-color: rgba(255,255,255,.65);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 10px 24px rgba(232,185,60,.35);
+  }
 
   .spin {
     width: 100%;
     margin-top: 8px;
-    background: #f2f2f2;
+    background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.55));
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
     color: #141416;
-    border: 1px solid #f2f2f2;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -10px 20px rgba(0,0,0,.08), 0 16px 34px rgba(0,0,0,.35);
     padding: 16px 0;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: 6px;
-    cursor: pointer;
-    font-family: inherit;
   }
-  .spin:disabled { background: #3a3a40; border-color: #3a3a40; color: #8a8a8f; cursor: default; }
+  .spin:disabled { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.4); box-shadow: none; cursor: default; }
 
   .row { display: flex; gap: 8px; margin-top: 8px; }
   .sub-btn {
     flex: 1;
-    background: #1d1d21;
-    color: #c9c9cd;
-    border: 1px solid #333338;
+    background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    color: rgba(255,255,255,.85);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
     padding: 9px 0;
     font-size: 13px;
-    cursor: pointer;
-    font-family: inherit;
   }
 
-  .paytable {
-    margin-top: 16px;
-    border: 1px solid #333338;
-    background: #16161a;
-    padding: 12px 16px;
-  }
-  .paytable .head { font-size: 12px; color: #8a8a8f; letter-spacing: 2px; padding-bottom: 8px; }
+  .paytable { margin-top: 16px; padding: 14px 18px; }
+  .paytable .head { font-size: 12px; color: rgba(255,255,255,.65); letter-spacing: 2px; padding-bottom: 8px; }
   .paytable table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .paytable td { padding: 4px 0; }
   .paytable td:last-child { text-align: right; font-weight: 800; }
@@ -149,7 +173,7 @@
   <div class="title">SUPER <span class="accent">SLOT</span></div>
   <div class="sub">3 REEL SLOT MACHINE</div>
 
-  <div class="reels">
+  <div class="reels glass">
     <div class="reel" id="reel0">7</div>
     <div class="reel" id="reel1">7</div>
     <div class="reel" id="reel2">7</div>
@@ -164,9 +188,9 @@
   <div class="message" id="message"></div>
 
   <div class="panel">
-    <div class="stat"><div class="label">コイン</div><div class="value" id="coins">0</div></div>
-    <div class="stat"><div class="label">ベット</div><div class="value" id="betView">10</div></div>
-    <div class="stat"><div class="label">当たり</div><div class="value" id="winView">0</div></div>
+    <div class="stat glass"><div class="label">コイン</div><div class="value" id="coins">0</div></div>
+    <div class="stat glass"><div class="label">ベット</div><div class="value" id="betView">10</div></div>
+    <div class="stat glass"><div class="label">当たり</div><div class="value" id="winView">0</div></div>
   </div>
 
   <div class="bets">
@@ -182,7 +206,7 @@
     <button class="sub-btn" id="soundBtn">サウンド ON</button>
   </div>
 
-  <div class="paytable">
+  <div class="paytable glass">
     <div class="head">配当（ベットの倍率）</div>
     <table>
       <tr><td class="combo">7 7 7</td><td>×50</td></tr>
