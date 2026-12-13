@@ -6,12 +6,12 @@
 <title>supercasino</title>
 <style>
 :root{--gold:#d8b45a;--gold2:#f3d98b;--cream:#fff6d8;--muted:#b9c4b8;--red:#c63b32}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;border-radius:0!important;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;overflow:hidden;color:var(--cream);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:radial-gradient(ellipse 90% 55% at 50% -8%,rgba(216,180,90,.30),transparent 60%),radial-gradient(circle at 8% 92%,rgba(22,101,64,.55),transparent 30rem),radial-gradient(circle at 94% 86%,rgba(120,72,20,.28),transparent 26rem),linear-gradient(165deg,#04120b,#06110c 45%,#020403)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,246,216,.14) 1px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 button{font:inherit;color:inherit;cursor:pointer}
-.app{position:relative;height:100dvh;max-width:1040px;margin:0 auto;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;padding:16px 18px calc(14px + env(safe-area-inset-bottom))}
+.app{position:relative;height:100dvh;max-width:1040px;margin:0 auto;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:12px;padding:16px 18px calc(14px + env(safe-area-inset-bottom));overflow:auto}
 header{display:flex;align-items:flex-end;gap:14px}
 .brand{font-size:clamp(34px,7vw,58px);font-weight:900;letter-spacing:.02em;line-height:1;color:var(--gold2);text-shadow:0 2px 0 #6d5216,0 0 30px rgba(216,180,90,.4)}
 .brand small{display:block;font-size:11px;letter-spacing:.42em;color:var(--muted);font-weight:700;margin-top:6px}
@@ -48,11 +48,29 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .modal h3{margin:16px 0 6px;font-size:15px;color:var(--gold2)}
 .modal p,.modal li{font-size:14px;line-height:1.8;color:#e8e4d2}
 .modal ul{margin:4px 0;padding-left:1.3em}
+
+.passbook{background:linear-gradient(180deg,#f4ecd2,#e7dcc0);color:#253026;border:2px solid #9a741f;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:14px 18px}
+.passbook-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #253026;padding-bottom:8px;font-weight:900;letter-spacing:.12em}
+.passbook-head small{color:#6b5a2a;letter-spacing:.08em}
+.account-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed #8b7a4d}
+.account-row span{display:block;font-size:11px;font-weight:800;letter-spacing:.18em;color:#6b5a2a}
+.account-row strong{display:block;font-size:clamp(18px,3.4vw,27px);font-variant-numeric:tabular-nums}
+.account-row .main strong{font-size:clamp(32px,6vw,48px)}
+.transactions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:9px;font-size:12px}
+.transactions div{border-left:3px solid #9a741f;padding-left:8px}
+.transactions b{display:block;font-variant-numeric:tabular-nums}
+.about{border:1px solid rgba(243,217,139,.45);background:rgba(255,255,255,.05);padding:13px 16px}
+.about h2{margin:0 0 6px;font-size:15px;color:var(--gold2);letter-spacing:.14em}
+.about p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.games{display:flex;flex-direction:column;gap:9px}
+.slot-card,.soon{flex-direction:row;align-items:center;min-height:74px}
+.slot-card .card-main{flex:1}.soon .card-main{flex:1}
+.slot-card .start{margin:0}
 @media (max-width:720px){
 .app{gap:10px;padding:12px 12px calc(10px + env(safe-area-inset-bottom))}
 .balance-bar{grid-template-columns:1.4fr 1fr 1fr;padding:11px 14px}
 .balance-bar .hide-sp{display:none}
-.games{grid-template-columns:1fr 1fr}
+.account-row{grid-template-columns:1.4fr 1fr 1fr}.transactions{grid-template-columns:1fr}.slot-card,.soon{align-items:flex-start}
 
 .soon{padding:13px}.soon h3{font-size:15px}
 .slot-card{padding:14px}
@@ -66,25 +84,33 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 <div class="spacer"></div>
 <button class="ghost" id="helpBtn" type="button">遊び方</button>
 </header>
-<section class="balance-bar" aria-label="残高と記録">
-<div class="cell main"><span>残高</span><strong id="balance">10,000</strong></div>
-<div class="cell"><span>回転数</span><strong id="spins">0</strong></div>
-<div class="cell"><span>最大配当</span><strong id="maxWin">0</strong></div>
-<div class="cell hide-sp"><span>無料回転</span><strong id="freeSpins">0</strong></div>
+<section class="passbook" aria-label="口座残高と通帳">
+<div class="passbook-head"><span>supercasino銀行　チップ保管庫</span><small>口座番号 777-001</small></div>
+<div class="account-row">
+<div class="main"><span>口座残高</span><strong id="balance">10,000</strong></div>
+<div><span>回転数</span><strong id="spins">0</strong></div>
+<div><span>最大配当</span><strong id="maxWin">0</strong></div>
+<div class="hide-sp"><span>無料回転</span><strong id="freeSpins">0</strong></div>
+</div>
+<div class="transactions" id="transactions"><div>通帳明細<b>まだ取引がありません</b></div></div>
+</section>
+<section class="about" aria-label="このWEBについて">
+<h2>このWEBについて・クレジット</h2>
+<p>ブラウザで遊べるカジノゲーム集です。クレジットはゲーム内だけのチップで、現金や景品には交換できません。残高と記録はこの端末に保存されます。</p>
 </section>
 <main>
 <div class="section-title">ゲームを選ぶ</div>
 <div class="games">
 <a class="slot-card" href="games/slot.html" aria-label="スロットを始める">
-<h2>スロット</h2>
+<div class="card-main"><h2>スロット</h2>
 <p>縦の列で同じ図柄が3つそろうと配当。ボーナス図柄3個で無料回転。</p>
-<div class="meta"><span>列そろい</span><span>無料回転あり</span></div>
+<div class="meta"><span>列そろい</span><span>無料回転あり</span></div></div>
 <span class="start">開始</span>
 </a>
 <div class="side">
-<div class="soon" aria-disabled="true"><h3>ポーカー</h3><p>5枚から交換して役をそろえる、判断がものを言うゲーム。</p><span class="tag">準備中</span></div>
-<div class="soon" aria-disabled="true"><h3>ブラックジャック</h3><p>21に近づけるか、引くか止めるかの駆け引き。</p><span class="tag">準備中</span></div>
-<div class="soon" aria-disabled="true"><h3>ルーレット</h3><p>数字や色にチップを置いて、玉の行方を見守る。</p><span class="tag">準備中</span></div>
+<div class="soon" aria-disabled="true"><div class="card-main"><h3>ポーカー</h3><p>5枚から交換して役をそろえる、判断がものを言うゲーム。</p></div><span class="tag">準備中</span></div>
+<div class="soon" aria-disabled="true"><div class="card-main"><h3>ブラックジャック</h3><p>21に近づけるか、引くか止めるかの駆け引き。</p></div><span class="tag">準備中</span></div>
+<div class="soon" aria-disabled="true"><div class="card-main"><h3>ルーレット</h3><p>数字や色にチップを置いて、玉の行方を見守る。</p></div><span class="tag">準備中</span></div>
 </div>
 </div>
 </main>
@@ -110,7 +136,7 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 "use strict";
 function fmt(n){return Math.round(Number(n)||0).toLocaleString("ja-JP");}
 function loadState(){try{const raw=localStorage.getItem("supercasino-v1");if(raw)return JSON.parse(raw)||{};}catch(e){}return {};}
-function render(){const s=loadState();document.getElementById("balance").textContent=fmt(s.balance==null?10000:s.balance);document.getElementById("spins").textContent=fmt(s.spins||0);document.getElementById("maxWin").textContent=fmt(s.maxWin||0);document.getElementById("freeSpins").textContent=fmt(s.freeSpins||0);}
+function render(){const s=loadState();const tx=document.getElementById("transactions");const hist=Array.isArray(s.history)?s.history.slice(0,3):[];tx.innerHTML=hist.length?hist.map(function(h){const diff=(Number(h.win)||0)-(h.free?0:(Number(h.bet)||0));return "<div>"+(h.time||"取引")+"<b>"+(diff>=0?"入金 +":"出金 ")+fmt(diff)+"</b></div>";}).join(""):"<div>通帳明細<b>まだ取引がありません</b></div>";document.getElementById("balance").textContent=fmt(s.balance==null?10000:s.balance);document.getElementById("spins").textContent=fmt(s.spins||0);document.getElementById("maxWin").textContent=fmt(s.maxWin||0);document.getElementById("freeSpins").textContent=fmt(s.freeSpins||0);}
 render();
 window.addEventListener("pageshow",render);
 document.getElementById("helpBtn").addEventListener("click",function(){document.getElementById("modalBg").classList.add("open");});
