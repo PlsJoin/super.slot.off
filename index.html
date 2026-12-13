@@ -17,16 +17,16 @@ header{display:flex;align-items:flex-end;gap:14px}
 .ghost{border:1px solid var(--line);background:rgba(255,255,255,.05);padding:9px 16px;font-size:13px;font-weight:800}
 .ghost:hover{background:rgba(216,180,90,.16)}
 /* 機械式カウンター */
-.counter{position:relative;display:flex;align-items:center;gap:18px;padding:18px 20px;background:linear-gradient(180deg,#242b26,#0a0f0c 55%,#050706);border:1px solid #4b554d;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -14px 28px rgba(0,0,0,.55),0 18px 42px rgba(0,0,0,.45)}
+.counter{--dh:clamp(44px,9vw,72px);position:relative;display:flex;align-items:center;gap:18px;padding:18px 20px;background:linear-gradient(180deg,#242b26,#0a0f0c 55%,#050706);border:1px solid #4b554d;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -14px 28px rgba(0,0,0,.55),0 18px 42px rgba(0,0,0,.45)}
 .counter::before,.counter::after{content:"";position:absolute;top:8px;width:7px;height:7px;background:radial-gradient(circle at 35% 30%,#f5f5f5,#777 55%,#222);box-shadow:inset 0 0 0 1px #111}
 .counter::before{left:8px}.counter::after{right:8px}
 .counter-label{font-size:16px;font-weight:900;letter-spacing:.2em;color:var(--gold2)}
-.odometer{display:flex;align-items:stretch;gap:3px;padding:7px;background:#020302;border:1px solid #3c453e;box-shadow:inset 0 10px 18px rgba(0,0,0,.9),inset 0 -10px 18px rgba(0,0,0,.9)}
-.digit{display:block;position:relative;width:clamp(30px,6.2vw,48px);height:clamp(48px,9vw,72px);overflow:hidden;background:linear-gradient(180deg,#050505,#20241f 18%,#050505 50%,#20241f 82%,#050505);border:1px solid #343b35}
+.odometer{flex:1;min-width:0;display:flex;align-items:stretch;justify-content:flex-end;gap:3px;padding:7px;background:#020302;border:1px solid #3c453e;box-shadow:inset 0 10px 18px rgba(0,0,0,.9),inset 0 -10px 18px rgba(0,0,0,.9)}
+.digit{display:block;position:relative;flex:1 1 0;min-width:0;max-width:56px;height:calc(var(--dh) + 2px);overflow:hidden;background:linear-gradient(180deg,#050505,#20241f 18%,#050505 50%,#20241f 82%,#050505);border:1px solid #343b35}
 .digit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent 28%,transparent 72%,rgba(0,0,0,.72));pointer-events:none}
 .strip{display:block;transition:transform .9s cubic-bezier(.16,.84,.24,1)}
-.strip span{display:flex;align-items:center;justify-content:center;height:clamp(48px,9vw,72px);font-family:"Courier New",monospace;font-size:clamp(34px,7vw,54px);font-weight:900;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.45)}
-.comma{display:flex;align-items:flex-end;padding-bottom:8px;font-family:"Courier New",monospace;font-size:28px;font-weight:900;color:var(--gold2)}
+.strip span{display:flex;align-items:center;justify-content:center;height:var(--dh);font-family:"Courier New",monospace;font-size:clamp(19px,5.4vw,54px);line-height:1;font-weight:900;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.45)}
+.comma{flex:none;display:flex;align-items:flex-end;padding-bottom:6px;font-family:"Courier New",monospace;font-size:clamp(16px,3.4vw,28px);line-height:1;font-weight:900;color:var(--gold2)}
 .unit{font-size:15px;font-weight:900;color:var(--gold2)}
 .about{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:13px 16px}
 .about h2{margin:0 0 5px;font-size:14px;color:var(--gold2);letter-spacing:.16em}
@@ -103,7 +103,7 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
         </div>
         <div>
           <h2>スロット</h2>
-          <p>横の列で左から同じ図柄が3つ以上そろうと配当。ボーナス図柄3個で無料回転。</p>
+          <p>横の列で左から同じ図柄が2つ以上そろうと配当。ボーナス図柄3個で無料回転。</p>
         </div>
         <span class="start">開始</span>
       </a>
@@ -141,7 +141,7 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
     <h3>スロット</h3>
     <ul>
       <li>ベットを選んで「回す」を押します。</li>
-      <li>横の列で、左から同じ図柄が3つ以上そろうと配当です。3つの横列それぞれで判定し、複数そろえば合計されます。</li>
+      <li>横の列で、左から同じ図柄が2つ以上そろうと配当です。3つの横列それぞれで判定し、複数そろえば合計されます。</li>
       <li>ワイルドは、ボーナス図柄以外の図柄の代わりになります。</li>
       <li>ボーナス図柄が3個以上出ると、無料回転10回が始まり、配当は2倍になります。</li>
       <li>倍率はスロット画面の「配当表」で確認できます。</li>
@@ -164,16 +164,16 @@ function loadBalance(){
 function renderBalance(){
   const value = loadBalance();
   const text = value.toLocaleString("ja-JP");
+  const padded = String(Math.min(value,9999999999)).padStart(10,"0");
   const box = document.getElementById("odometer");
   box.setAttribute("aria-label", "残高 " + text + "チップ");
   box.innerHTML = "";
-  text.split("").forEach(function(ch){
-    if(ch === ","){
+  padded.split("").forEach(function(ch,index){
+    if(index === 1 || index === 4 || index === 7){
       const comma = document.createElement("span");
       comma.className = "comma";
       comma.textContent = ",";
       box.appendChild(comma);
-      return;
     }
     const digit = document.createElement("span");
     digit.className = "digit";
@@ -186,8 +186,8 @@ function renderBalance(){
     }
     digit.appendChild(strip);
     box.appendChild(digit);
-    const h = strip.children[0].offsetHeight || digit.clientHeight || 72;
-    strip.style.transform = "translateY(" + (-Number(ch) * h) + "px)";
+    const dh = strip.children[0].offsetHeight || digit.clientHeight || 72;
+    strip.style.transform = "translateY(" + (-Number(ch) * dh) + "px)";
   });
 }
 renderBalance();
