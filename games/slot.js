@@ -105,21 +105,52 @@ function render(){
   $("spinBtn").textContent = spinning ? "回転中" : state.freeSpins > 0 ? "無料回転 残り"+state.freeSpins : "回す";
 }
 function setMessage(text){ $("message").textContent = text; }
-function beep(freq,duration,type,volume){
-  if(!state.sound) return;
+function ensureAudio(){
+  if(!state.sound) return null;
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }catch(e){ return null; }
+}
+function beep(freq,duration,type,volume){
+  const ctx = ensureAudio(); if(!ctx) return;
+  try{
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = type || "sine"; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(volume || .05,audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime + duration);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(); osc.stop(audioCtx.currentTime + duration);
+    gain.gain.setValueAtTime(volume || .05,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime + duration);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + duration);
   }catch(e){}
 }
+function pianoNote(freq,startTime,duration,volume){
+  const ctx = audioCtx; if(!ctx) return;
+  const master = ctx.createGain();
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass"; filter.frequency.setValueAtTime(Math.min(5200,freq*6),startTime);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(900,freq*2),startTime + duration);
+  master.gain.setValueAtTime(0,startTime);
+  master.gain.linearRampToValueAtTime(volume,startTime + .006);
+  master.gain.exponentialRampToValueAtTime(volume*.28,startTime + .16);
+  master.gain.exponentialRampToValueAtTime(.0001,startTime + duration);
+  master.connect(filter); filter.connect(ctx.destination);
+  [[1,"triangle",1],[2,"sine",.42],[3,"sine",.16],[4,"sine",.06]].forEach(([mult,type,level])=>{
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq*mult,startTime);
+    gain.gain.value = level;
+    osc.connect(gain); gain.connect(master);
+    osc.start(startTime); osc.stop(startTime + duration + .03);
+  });
+}
 function playWinSound(big){
-  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle",.06),i*95));
-  if(big) [1319,1568,2093].forEach((f,i)=>setTimeout(()=>beep(f,.28,"triangle",.07),420+i*130));
+  const ctx = ensureAudio(); if(!ctx) return;
+  const notes = big
+    ? [523.25,659.25,783.99,1046.5,1318.5,1567.98,2093]
+    : [523.25,659.25,783.99,1046.5];
+  const start = ctx.currentTime + .02;
+  notes.forEach((freq,i)=>pianoNote(freq,start + i*.105,big ? 1.15 : .82,big ? .16 : .13));
+  if(big) [261.63,329.63,392,523.25].forEach(freq=>pianoNote(freq,start + notes.length*.105,1.5,.09));
 }
 function clearHighlights(){
   document.querySelectorAll(".cell.win,.cell.scatter-win").forEach(el=>el.classList.remove("win","scatter-win"));
@@ -168,6 +199,7 @@ function countUpWin(amount,balanceBefore){
       const p = Math.min(1,(now-start)/duration);
       const eased = 1 - Math.pow(1-p,3);
       $("winDisplay").textContent = fmt(amount * eased);
+      $("bigWinAmount").textContent = fmt(amount * eased);
       $("balance").textContent = fmt(balanceBefore + amount * eased);
       if(p < 1) requestAnimationFrame(frame); else resolve();
     }
@@ -183,8 +215,10 @@ async function spin(){
     autoRemaining = 0; render(); return;
   }
   spinning = true;
+  $("machine").classList.remove("win-glow");
   $("machine").classList.add("playing");
   clearHighlights();
+  $("bigWin").classList.remove("show","big");
   $("winDisplay").textContent = "0";
   if(isFree){ state.freeSpins--; setMessage("無料回転　配当2倍"); }
   else { state.balance -= totalBet; state.wagered += totalBet; setMessage("回転中"); }
@@ -198,6 +232,7 @@ async function spin(){
   await animateReels(grid);
   $("machine").classList.remove("playing");
   showWins(result);
+  if(result.total > 0) $("machine").classList.add("win-glow");
 
   const balanceBeforeWin = state.balance;
   state.balance += result.total;
@@ -226,15 +261,20 @@ async function spin(){
     setMessage(isFree ? "無料回転　残り"+state.freeSpins+"回" : "はずれ");
   }
 
-  if(result.total >= totalBet*20){
-    $("bigWinAmount").textContent = fmt(result.total);
+  if(result.total > 0){
+    const isBig = result.total >= totalBet*20;
+    $("bigWinTitle").textContent = result.freeAwarded ? "ボーナス" : isBig ? "大当たり" : "配当";
+    $("bigWinDetail").textContent = result.freeAwarded
+      ? "無料回転10回"
+      : result.wins.length ? "横列が"+result.wins.length+"つそろった" : "";
+    $("bigWinAmount").textContent = "0";
+    $("bigWin").classList.toggle("big",isBig || !!result.freeAwarded);
     $("bigWin").classList.add("show");
     await countUpWin(result.total,balanceBeforeWin);
-    await new Promise(r=>setTimeout(r,650));
-    $("bigWin").classList.remove("show");
-  }else{
-    await countUpWin(result.total,balanceBeforeWin);
+    await new Promise(r=>setTimeout(r,isBig || result.freeAwarded ? 850 : 520));
+    $("bigWin").classList.remove("show","big");
   }
+  $("machine").classList.remove("win-glow");
 
   spinning = false;
   render();
