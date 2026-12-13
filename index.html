@@ -25,22 +25,17 @@ header{display:flex;align-items:flex-end;gap:14px}
 main{min-height:0;display:flex;flex-direction:column;gap:12px}
 .section-title{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.3em;color:var(--muted)}
 .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(216,180,90,.55),transparent)}
-.games{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;flex:1;min-height:0}
-.slot-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px;border-radius:26px;text-decoration:none;color:var(--cream);overflow:hidden;background:radial-gradient(circle at 78% 12%,rgba(243,217,139,.35),transparent 46%),linear-gradient(155deg,#173d29,#0a2417 55%,#050d08);border:1px solid rgba(243,217,139,.55);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 6px rgba(216,180,90,.07);transition:transform .18s ease,border-color .18s ease}
-.slot-card:hover{transform:translateY(-3px);border-color:var(--gold2)}
-.slot-card .lights{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between}
-.slot-card .lights i{width:9px;height:9px;border-radius:50%;background:#7a5b17}
-.slot-card .lights i:nth-child(odd){background:var(--gold2);box-shadow:0 0 12px rgba(243,217,139,.95)}
-.slot-card .sevens{position:absolute;top:34px;right:22px;display:flex;gap:6px}
-.slot-card .sevens b{width:clamp(44px,8vw,64px);height:clamp(56px,10vw,80px);display:grid;place-items:center;background:linear-gradient(180deg,#fffaf0,#e9d9a8);border-radius:10px;color:#c81f2d;font-size:clamp(32px,6vw,48px);font-weight:900;box-shadow:inset 0 10px 16px rgba(80,55,0,.25),0 10px 24px rgba(0,0,0,.45)}
-.slot-card h2{margin:0;font-size:clamp(30px,5.5vw,46px);font-weight:900;letter-spacing:.06em;color:var(--gold2);text-shadow:0 2px 0 #6d5216}
-.slot-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;max-width:34em}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start}
+.slot-card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;text-decoration:none;color:var(--cream);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(243,217,139,.45);box-shadow:0 14px 34px rgba(0,0,0,.4);backdrop-filter:blur(12px);transition:transform .15s ease,border-color .15s ease}
+.slot-card:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.slot-card h2{margin:0;font-size:20px;font-weight:900;letter-spacing:.06em;color:var(--gold2)}
+.slot-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6}
 .slot-card .meta{display:flex;flex-wrap:wrap;gap:8px}
 .slot-card .meta span{border:1px solid rgba(216,180,90,.45);background:rgba(0,0,0,.3);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
-.slot-card .start{align-self:flex-start;margin-top:4px;padding:13px 34px;border-radius:16px;background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03;font-size:18px;font-weight:1000;letter-spacing:.14em;box-shadow:0 6px 0 #5d430d,0 16px 32px rgba(0,0,0,.45),inset 0 1px 0 #fff}
-.side{display:grid;grid-template-rows:repeat(3,1fr);gap:14px;min-height:0}
-.soon{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px 20px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px dashed rgba(216,180,90,.35);color:var(--muted);backdrop-filter:blur(12px)}
-.soon h3{margin:0;font-size:19px;color:var(--cream);letter-spacing:.08em}
+.slot-card .start{align-self:flex-start;margin-top:auto;padding:8px 20px;border-radius:10px;background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03;font-size:14px;font-weight:1000;letter-spacing:.1em}
+.side{display:contents}
+.soon{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px dashed rgba(216,180,90,.35);color:var(--muted);backdrop-filter:blur(12px)}
+.soon h3{margin:0;font-size:17px;color:var(--cream);letter-spacing:.08em}
 .soon p{margin:0;font-size:12.5px;line-height:1.6}
 .soon .tag{align-self:flex-start;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.24em;color:var(--gold);border:1px solid rgba(216,180,90,.45);border-radius:999px;padding:3px 10px}
 footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}
@@ -57,10 +52,10 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 .app{gap:10px;padding:12px 12px calc(10px + env(safe-area-inset-bottom))}
 .balance-bar{grid-template-columns:1.4fr 1fr 1fr;padding:11px 14px}
 .balance-bar .hide-sp{display:none}
-.games{grid-template-columns:1fr;grid-template-rows:1.5fr 1fr}
-.side{grid-template-rows:none;grid-template-columns:repeat(3,1fr);gap:10px}
-.soon{padding:12px 13px}.soon p{display:none}.soon h3{font-size:15px}
-.slot-card{padding:18px}.slot-card .sevens{top:30px;right:16px}
+.games{grid-template-columns:1fr 1fr}
+
+.soon{padding:13px}.soon h3{font-size:15px}
+.slot-card{padding:14px}
 }
 </style>
 </head>
@@ -81,11 +76,9 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 <div class="section-title">ゲームを選ぶ</div>
 <div class="games">
 <a class="slot-card" href="games/slot.html" aria-label="スロットを始める">
-<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="sevens" aria-hidden="true"><b>7</b><b>7</b><b>7</b></div>
 <h2>スロット</h2>
-<p>5リール×3段、20ライン。ワイルドでそろえて、ボーナス図柄3個で無料回転10回・配当2倍。</p>
-<div class="meta"><span>20ライン</span><span>無料回転あり</span><span>還元率 約96%</span></div>
+<p>縦の列で同じ図柄が3つそろうと配当。ボーナス図柄3個で無料回転。</p>
+<div class="meta"><span>列そろい</span><span>無料回転あり</span></div>
 <span class="start">開始</span>
 </a>
 <div class="side">
@@ -104,8 +97,8 @@ footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);fo
 <p>残高はすべてのゲームで共通です。遊びたいゲームのカードを選ぶと開始します。</p>
 <h3>スロット</h3>
 <ul>
-<li>ベットを選んで「回す」を押します。左端から同じ図柄が3個以上そろうと配当です。</li>
-<li>当たり判定は20ラインすべてで行われます。</li>
+<li>ベットを選んで「回す」を押します。縦の列で同じ図柄が3つそろうと配当です。</li>
+<li>複数列そろえば、配当は合計されます。</li>
 <li>ワイルドは、ボーナス図柄以外のすべての図柄の代わりになります。</li>
 <li>ボーナス図柄がどこかに3個以上出ると、無料回転10回が始まり、配当は2倍になります。</li>
 <li>配当の詳しい倍率は、スロット画面の「配当表」で確認できます。</li>
