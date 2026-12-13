@@ -87,8 +87,6 @@ function render(){
   $("betDisplay").textContent = fmt(bet());
   $("betValue").textContent = fmt(bet());
   $("freeDisplay").textContent = fmt(state.freeSpins);
-  $("spinCount").textContent = fmt(state.spins);
-  $("maxWin").textContent = fmt(state.maxWin);
   $("soundBtn").textContent = state.sound ? "音 オン" : "音 オフ";
   $("soundBtn").classList.toggle("on",state.sound);
   $("turboBtn").classList.toggle("on",state.turbo);
@@ -268,22 +266,16 @@ function helpHTML(){
   "<li>ワイルドはボーナス以外の図柄の代わりになります。</li>"+
   "<li>ボーナス図柄3個以上で無料回転10回、配当2倍です。</li>"+
   "<li>自動は10回連続で回ります。もう一度押すと止まります。</li>"+
-  "<li>残高、ベット、設定、履歴はこの端末に保存されます。</li></ul>"+
+  "</ul>"+
   "<h3>残高がなくなったら</h3><p>残高が最低ベット未満の場合、履歴画面から1日1回だけ1,000補充できます。</p>";
 }
 function historyHTML(){
-  const rtp = state.wagered ? (state.returned/state.wagered*100).toFixed(1) : "0.0";
   const today = new Date().toISOString().slice(0,10);
   const canRescue = state.balance < BETS[0] && state.rescueDate !== today;
   const rows = state.history.length ? state.history.map(h=>
     "<div class='history-row'><span>"+h.time+(h.free?"　無料回転":"")+(h.awarded?"　無料回転＋10":"")+"</span><span>ベット "+fmt(h.bet)+"</span><strong>配当 "+fmt(h.win)+"</strong></div>"
   ).join("") : "<p class='note'>履歴はまだありません。</p>";
-  return "<table><tbody>"+
-    "<tr><td>回転数</td><td>"+fmt(state.spins)+"</td></tr>"+
-    "<tr><td>累計ベット</td><td>"+fmt(state.wagered)+"</td></tr>"+
-    "<tr><td>累計配当</td><td>"+fmt(state.returned)+"</td></tr>"+
-    "<tr><td>実績還元率</td><td>"+rtp+"％</td></tr>"+
-    "<tr><td>最大配当</td><td>"+fmt(state.maxWin)+"</td></tr></tbody></table>"+
+  return ""+
     (canRescue ? "<p><button class='ghost on' id='rescueBtn' type='button'>1,000補充する</button></p>" : "")+
     "<h3>直近の履歴</h3>"+rows;
 }
