@@ -70,7 +70,6 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
   <header>
     <div class="brand">supercasino</div>
     <div class="spacer"></div>
-    <button class="ghost" id="helpBtn" type="button">遊び方</button>
   </header>
 
   <section class="counter" aria-label="残高">
@@ -135,20 +134,6 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
   </main>
 </div>
 
-<div class="modal-bg" id="modalBg">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-head"><h2 id="modalTitle">遊び方</h2><button class="close" id="modalClose" type="button" aria-label="閉じる">×</button></div>
-    <h3>スロット</h3>
-    <ul>
-      <li>ベットを選んで「回す」を押します。</li>
-      <li>横の列で、左から同じ図柄が2つ以上そろうと配当です。3つの横列それぞれで判定し、複数そろえば合計されます。</li>
-      <li>ワイルドは、ボーナス図柄以外の図柄の代わりになります。</li>
-      <li>ボーナス図柄が3個以上出ると、無料回転10回が始まり、配当は2倍になります。</li>
-      <li>倍率はスロット画面の「配当表」で確認できます。</li>
-    </ul>
-  </div>
-</div>
-
 <script>
 "use strict";
 function loadBalance(){
@@ -195,15 +180,9 @@ function renderBalance(){
 renderBalance();
 window.addEventListener("pageshow", renderBalance);
 window.addEventListener("resize", renderBalance);
-document.getElementById("helpBtn").addEventListener("click", function(){
-  document.getElementById("modalBg").classList.add("open");
-});
-document.getElementById("modalClose").addEventListener("click", function(){
-  document.getElementById("modalBg").classList.remove("open");
-});
-document.getElementById("modalBg").addEventListener("click", function(e){
-  if(e.target === this) this.classList.remove("open");
-});
+
+
+
 </script>
 <div class="credit-mark">@Dold</div>
 </body>
