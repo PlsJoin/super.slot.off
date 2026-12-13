@@ -186,7 +186,7 @@ function renderBalance(){
     }
     digit.appendChild(strip);
     box.appendChild(digit);
-    const h = digit.clientHeight || 72;
+    const h = strip.children[0].offsetHeight || digit.clientHeight || 72;
     strip.style.transform = "translateY(" + (-Number(ch) * h) + "px)";
   });
 }
