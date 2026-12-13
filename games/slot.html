@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>supercasino | スロット</title>
+<link rel="stylesheet" href="slot.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">supercasino<small>スロット</small></div>
+    <div class="spacer"></div>
+    <a class="ghost" href="../index.html">ホーム</a>
+    <button class="ghost" id="soundBtn" type="button">音 オン</button>
+    <button class="ghost" id="historyBtn" type="button">履歴</button>
+    <button class="ghost" id="helpBtn" type="button">遊び方</button>
+  </header>
+
+  <main>
+    <section class="machine" id="machine" aria-label="スロットマシン">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="window">
+        <div class="reels" id="reels"></div>
+        <svg id="lineLayer" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="message" id="message">ベットを選んで回してください</div>
+      <div class="meters">
+        <div class="meter"><span>残高</span><strong id="balance">10,000</strong></div>
+        <div class="meter"><span>ベット</span><strong id="betDisplay">100</strong></div>
+        <div class="meter win"><span>配当</span><strong id="winDisplay">0</strong></div>
+      </div>
+      <div class="controls">
+        <div class="control-box" aria-label="ベット調整">
+          <button class="round" id="betDown" type="button" aria-label="ベットを下げる">−</button>
+          <div class="bet-value"><small>ベット</small><span id="betValue">100</span></div>
+          <button class="round" id="betUp" type="button" aria-label="ベットを上げる">＋</button>
+        </div>
+        <button class="toggle" id="payBtn" type="button"><small>確認</small>配当表</button>
+        <button class="spin" id="spinBtn" type="button">回す</button>
+        <button class="toggle" id="turboBtn" type="button"><small>演出</small>高速</button>
+        <button class="toggle" id="autoBtn" type="button"><small>自動</small><span id="autoLabel">切</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>20ライン</span>
+    <span>無料回転 <b id="freeDisplay">0</b></span>
+    <span>回転数 <b id="spinCount">0</b></span>
+    <span>最大配当 <b id="maxWin">0</b></span>
+  </footer>
+</div>
+
+<div class="bigwin" id="bigWin" role="status" aria-live="polite">
+  <div class="bigwin-card"><h2>大当たり</h2><p id="bigWinAmount">0</p></div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="modalClose" type="button" aria-label="閉じる">×</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="slot.js"></script>
+</body>
+</html>
