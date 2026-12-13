@@ -164,12 +164,14 @@ function loadBalance(){
 function renderBalance(){
   const value = loadBalance();
   const text = value.toLocaleString("ja-JP");
-  const padded = String(Math.min(value,9999999999)).padStart(10,"0");
+  const digits = String(Math.min(value,9999999999));
+  const padded = digits.padEnd(10,"0");
+  const firstComma = digits.length > 3 ? (digits.length % 3 || 3) : -1;
   const box = document.getElementById("odometer");
   box.setAttribute("aria-label", "残高 " + text + "チップ");
   box.innerHTML = "";
   padded.split("").forEach(function(ch,index){
-    if(index === 1 || index === 4 || index === 7){
+    if(firstComma > 0 && index >= firstComma && index < digits.length && (index - firstComma) % 3 === 0){
       const comma = document.createElement("span");
       comma.className = "comma";
       comma.textContent = ",";
