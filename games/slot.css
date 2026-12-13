@@ -154,3 +154,65 @@ header{flex-wrap:wrap}
   .modal-bg{padding:10px}
   th,td{padding:8px 5px}
 }
+
+/* 横はみ出し防止：390px / 320px 幅対応 */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+.app{width:100%;max-width:min(980px,100vw);min-width:0;overflow-x:hidden}
+header,main,.machine,.window,.reels,.reel,.cell,.meters,.meter,.controls,.control-box{min-width:0;max-width:100%}
+header{width:100%}
+.brand{min-width:0;white-space:nowrap}
+.ghost,.home-link{min-width:0;white-space:nowrap;text-align:center}
+main{width:100%}
+.machine{width:min(820px,100%)}
+.reels{grid-template-columns:repeat(5,minmax(0,1fr))}
+.reel{width:100%}
+.cell{width:100%;overflow:hidden}
+.cell svg{max-width:100%;max-height:72%;flex:none}
+.cell .name{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.meters{grid-template-columns:repeat(3,minmax(0,1fr))}
+.meter{overflow:hidden}
+.meter strong{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.controls{grid-template-columns:minmax(0,auto) minmax(0,auto) minmax(0,1fr) minmax(0,auto) minmax(0,auto)}
+.controls>*{min-width:0}
+.bigwin-card{max-width:calc(100vw - 24px)}
+.modal{max-width:calc(100vw - 20px)}
+@media(max-width:640px){
+  :root{--cell:min(calc((100vw - 68px)/5),15dvh)}
+  .app{padding-left:8px;padding-right:8px}
+  header{display:flex;flex-wrap:wrap;align-content:flex-start}
+  .brand{order:1;flex:1 1 auto;font-size:clamp(22px,7vw,30px)}
+  .home-link{order:2;flex:0 1 auto;padding:8px 10px;font-size:13px}
+  #soundBtn{order:3}
+  #historyBtn{order:4}
+  #helpBtn{order:5}
+  header .ghost:not(.home-link){flex:1 1 0;min-height:44px;padding:8px 4px;font-size:13px}
+  .machine{padding:8px}
+  .window{padding:6px}
+  .reels{gap:4px}
+  .cell .name{font-size:clamp(9px,2.8vw,11px);letter-spacing:-.04em}
+  .meters{gap:5px}
+  .meter{padding:7px 2px}
+  .meter strong{font-size:clamp(17px,5.6vw,24px);letter-spacing:0}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"bet bet" "spin spin" "pay turbo" "auto auto"}
+  .control-box{width:100%}
+  .round{width:48px;height:48px;min-width:48px}
+  .bet-value{flex:1 1 auto;min-width:0}
+  .spin{width:100%;min-height:64px}
+  .toggle{width:100%;min-height:52px}
+}
+@media(max-width:360px){
+  :root{--cell:min(calc((100vw - 60px)/5),14dvh)}
+  .app{padding-left:6px;padding-right:6px}
+  .brand{font-size:22px}
+  .home-link{padding:8px 7px;font-size:12px}
+  header .ghost:not(.home-link){font-size:12px}
+  .machine{padding:7px}
+  .window{padding:5px}
+  .reels{gap:3px}
+  .cell .name{font-size:9px}
+  .message{font-size:14px}
+  .meter span{font-size:12px}
+  .meter strong{font-size:17px}
+  .round{width:44px;height:44px;min-width:44px}
+}
