@@ -74,7 +74,7 @@ function evaluate(grid,totalBet,multiplier){
 }
 function cellHTML(key){
   const s = SYMBOLS[key];
-  return '<div class="cell" data-symbol="'+key+'">'+s.svg+'<div class="name">'+s.name+'</div></div>';
+  return '<div class="cell" data-symbol="'+key+'">'+s.svg+'</div>';
 }
 function buildInitialReels(){
   const grid = makeGrid();
