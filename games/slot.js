@@ -23,7 +23,7 @@ let finalCells = [];
 let audioCtx = null;
 
 function defaultState(){
-  return {balance:10000,betIndex:3,freeSpins:0,turbo:false,sound:true,spins:0,wagered:0,returned:0,maxWin:0,history:[]};
+  return {balance:10000,betIndex:3,freeSpins:0,sound:true,spins:0,wagered:0,returned:0,maxWin:0,history:[]};
 }
 function loadState(){
   try{
@@ -96,7 +96,6 @@ function render(){
   $("betValue").textContent = fmt(bet());
   $("soundBtn").textContent = state.sound ? "音 オン" : "音 オフ";
   $("soundBtn").classList.toggle("on",state.sound);
-  $("turboBtn").classList.toggle("on",state.turbo);
   $("autoLabel").textContent = autoRemaining > 0 ? fmt(autoRemaining) : "切";
   $("autoBtn").classList.toggle("on",autoRemaining > 0);
   const locked = spinning || state.freeSpins > 0;
@@ -132,7 +131,7 @@ function animateReels(grid){
     let finished = 0;
     reels.forEach((reel,col)=>{
       const strip = reel.firstElementChild;
-      const extra = state.turbo ? 10 + col*3 : 18 + col*5;
+      const extra = 18 + col*5;
       let html = "";
       for(let i=0;i<extra;i++) html += cellHTML(randomSymbol());
       for(let row=0;row<3;row++) html += cellHTML(grid[row][col]);
@@ -143,7 +142,7 @@ function animateReels(grid){
       void strip.offsetHeight;
       const cellHeight = strip.children[0].getBoundingClientRect().height;
       const distance = extra * cellHeight;
-      const duration = state.turbo ? 520 + col*130 : 950 + col*260;
+      const duration = 950 + col*260;
       strip.style.transition = "transform "+duration+"ms cubic-bezier(.12,.72,.18,1)";
       strip.style.transform = "translateY(-"+distance+"px)";
       setTimeout(()=>{
@@ -164,7 +163,7 @@ function showWins(result){
 function countUpWin(amount,balanceBefore){
   return new Promise(resolve=>{
     if(amount <= 0){ $("winDisplay").textContent = "0"; resolve(); return; }
-    const start = performance.now(), duration = state.turbo ? 450 : Math.min(1800,650 + amount / Math.max(1,bet()) * 45);
+    const start = performance.now(), duration = Math.min(1800,650 + amount / Math.max(1,bet()) * 45);
     function frame(now){
       const p = Math.min(1,(now-start)/duration);
       const eased = 1 - Math.pow(1-p,3);
@@ -227,7 +226,7 @@ async function spin(){
     setMessage(isFree ? "無料回転　残り"+state.freeSpins+"回" : "はずれ");
   }
 
-  if(result.total >= totalBet*20 && !state.turbo){
+  if(result.total >= totalBet*20){
     $("bigWinAmount").textContent = fmt(result.total);
     $("bigWin").classList.add("show");
     await countUpWin(result.total,balanceBeforeWin);
@@ -240,11 +239,11 @@ async function spin(){
   spinning = false;
   render();
   if(state.freeSpins > 0){
-    setTimeout(spin,state.turbo ? 180 : 650);
+    setTimeout(spin,650);
   }else if(autoRemaining > 0){
     autoRemaining--;
     render();
-    if(autoRemaining > 0 && state.balance >= bet()) setTimeout(spin,state.turbo ? 160 : 520);
+    if(autoRemaining > 0 && state.balance >= bet()) setTimeout(spin,520);
     else autoRemaining = 0;
     render();
   }
@@ -281,7 +280,6 @@ function historyHTML(){
 $("spinBtn").addEventListener("click",spin);
 $("betDown").addEventListener("click",()=>{ if(state.betIndex>0){state.betIndex--;saveState();render();beep(240,.06,"sine",.03);} });
 $("betUp").addEventListener("click",()=>{ if(state.betIndex<BETS.length-1){state.betIndex++;saveState();render();beep(300,.06,"sine",.03);} });
-$("turboBtn").addEventListener("click",()=>{ state.turbo=!state.turbo;saveState();render(); });
 $("soundBtn").addEventListener("click",()=>{ state.sound=!state.sound;saveState();render(); if(state.sound)beep(660,.1,"sine",.04); });
 $("autoBtn").addEventListener("click",()=>{
   if(autoRemaining>0){ autoRemaining=0; render(); return; }
