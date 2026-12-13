@@ -13,7 +13,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .app{height:100dvh;max-width:980px;margin:0 auto;display:grid;grid-template-rows:auto auto auto 1fr;gap:14px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));overflow:auto}
 header{display:flex;align-items:flex-end;gap:14px}
 .brand{font-size:clamp(34px,7vw,56px);font-weight:900;line-height:1;color:var(--gold2);text-shadow:0 2px 0 #6d5216,0 0 28px rgba(216,180,90,.35)}
-.brand small{display:block;margin-top:7px;font-size:11px;font-weight:800;letter-spacing:.42em;color:var(--muted)}
 .spacer{flex:1}
 .ghost{border:1px solid var(--line);background:rgba(255,255,255,.05);padding:9px 16px;font-size:13px;font-weight:800}
 .ghost:hover{background:rgba(216,180,90,.16)}
@@ -21,19 +20,19 @@ header{display:flex;align-items:flex-end;gap:14px}
 .counter{position:relative;display:flex;align-items:center;gap:18px;padding:18px 20px;background:linear-gradient(180deg,#242b26,#0a0f0c 55%,#050706);border:1px solid #4b554d;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -14px 28px rgba(0,0,0,.55),0 18px 42px rgba(0,0,0,.45)}
 .counter::before,.counter::after{content:"";position:absolute;top:8px;width:7px;height:7px;background:radial-gradient(circle at 35% 30%,#f5f5f5,#777 55%,#222);box-shadow:inset 0 0 0 1px #111}
 .counter::before{left:8px}.counter::after{right:8px}
-.counter-label{font-size:12px;font-weight:900;letter-spacing:.34em;color:var(--muted);writing-mode:vertical-rl}
+.counter-label{font-size:16px;font-weight:900;letter-spacing:.2em;color:var(--gold2)}
 .odometer{display:flex;align-items:stretch;gap:3px;padding:7px;background:#020302;border:1px solid #3c453e;box-shadow:inset 0 10px 18px rgba(0,0,0,.9),inset 0 -10px 18px rgba(0,0,0,.9)}
-.digit{position:relative;width:clamp(30px,6.2vw,48px);height:clamp(48px,9vw,72px);overflow:hidden;background:linear-gradient(180deg,#050505,#20241f 18%,#050505 50%,#20241f 82%,#050505);border:1px solid #343b35}
+.digit{display:block;position:relative;width:clamp(30px,6.2vw,48px);height:clamp(48px,9vw,72px);overflow:hidden;background:linear-gradient(180deg,#050505,#20241f 18%,#050505 50%,#20241f 82%,#050505);border:1px solid #343b35}
 .digit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent 28%,transparent 72%,rgba(0,0,0,.72));pointer-events:none}
-.strip{transition:transform .9s cubic-bezier(.16,.84,.24,1)}
+.strip{display:block;transition:transform .9s cubic-bezier(.16,.84,.24,1)}
 .strip span{display:flex;align-items:center;justify-content:center;height:clamp(48px,9vw,72px);font-family:"Courier New",monospace;font-size:clamp(34px,7vw,54px);font-weight:900;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.45)}
 .comma{display:flex;align-items:flex-end;padding-bottom:8px;font-family:"Courier New",monospace;font-size:28px;font-weight:900;color:var(--gold2)}
-.unit{font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--gold2)}
+.unit{font-size:15px;font-weight:900;color:var(--gold2)}
 .about{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:13px 16px}
 .about h2{margin:0 0 5px;font-size:14px;color:var(--gold2);letter-spacing:.16em}
-.about p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.about p{margin:0;color:var(--cream);font-size:14px;line-height:1.75}
 main{min-height:0}
-.section-title{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:13px;font-weight:900;letter-spacing:.3em;color:var(--muted)}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:16px;font-weight:900;letter-spacing:.12em;color:var(--gold2)}
 .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .games{display:flex;flex-direction:column;gap:9px}
 .game-card{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:16px;min-height:92px;padding:12px 14px;color:var(--cream);text-decoration:none;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line)}
@@ -41,10 +40,10 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
 .game-icon{width:92px;height:68px;display:grid;place-items:center;background:#07130c;border:1px solid rgba(216,180,90,.35)}
 .game-icon svg{width:82px;height:60px}
 .game-card h2,.game-card h3{margin:0 0 4px;font-size:19px;color:var(--gold2);letter-spacing:.06em}
-.game-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.game-card p{margin:0;color:var(--cream);font-size:14px;line-height:1.6}
 .start{padding:10px 22px;background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03;font-weight:1000;letter-spacing:.12em}
 .soon{opacity:.62;border-style:dashed}
-.tag{padding:7px 12px;border:1px solid var(--line);color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.18em}
+.tag{padding:7px 12px;border:1px solid var(--line);color:var(--gold2);font-size:13px;font-weight:900}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:50;align-items:center;justify-content:center;padding:18px}
 .modal-bg.open{display:flex}
 .modal{width:min(560px,100%);max-height:86dvh;overflow:auto;padding:22px;background:linear-gradient(180deg,#16211a,#0a100c);border:1px solid rgba(243,217,139,.5);box-shadow:0 30px 80px rgba(0,0,0,.7)}
@@ -61,7 +60,7 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
   .unit{display:none}
   .game-card{grid-template-columns:72px 1fr auto;gap:11px;min-height:80px;padding:10px}
   .game-icon{width:72px;height:58px}.game-icon svg{width:66px;height:50px}
-  .game-card h2,.game-card h3{font-size:17px}.game-card p{font-size:12px}
+  .game-card h2,.game-card h3{font-size:17px}.game-card p{font-size:13px}
   .start{padding:9px 14px}.tag{padding:6px 8px}
 }
 </style>
@@ -69,7 +68,7 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
 <body>
 <div class="app">
   <header>
-    <div class="brand">supercasino<small>ホーム</small></div>
+    <div class="brand">supercasino</div>
     <div class="spacer"></div>
     <button class="ghost" id="helpBtn" type="button">遊び方</button>
   </header>
@@ -104,7 +103,7 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
         </div>
         <div>
           <h2>スロット</h2>
-          <p>縦の列で同じ図柄が3つそろうと配当。ボーナス図柄3個で無料回転。</p>
+          <p>横の列で左から同じ図柄が3つ以上そろうと配当。ボーナス図柄3個で無料回転。</p>
         </div>
         <span class="start">開始</span>
       </a>
@@ -142,7 +141,7 @@ a.game-card:hover{border-color:var(--gold2);background:linear-gradient(180deg,rg
     <h3>スロット</h3>
     <ul>
       <li>ベットを選んで「回す」を押します。</li>
-      <li>縦の列で同じ図柄が3つそろうと配当です。複数列そろえば合計されます。</li>
+      <li>横の列で、左から同じ図柄が3つ以上そろうと配当です。3つの横列それぞれで判定し、複数そろえば合計されます。</li>
       <li>ワイルドは、ボーナス図柄以外の図柄の代わりになります。</li>
       <li>ボーナス図柄が3個以上出ると、無料回転10回が始まり、配当は2倍になります。</li>
       <li>倍率はスロット画面の「配当表」で確認できます。</li>
@@ -187,10 +186,8 @@ function renderBalance(){
     }
     digit.appendChild(strip);
     box.appendChild(digit);
-    requestAnimationFrame(function(){
-      const h = digit.clientHeight;
-      strip.style.transform = "translateY(" + (-Number(ch) * h) + "px)";
-    });
+    const h = digit.clientHeight || 72;
+    strip.style.transform = "translateY(" + (-Number(ch) * h) + "px)";
   });
 }
 renderBalance();

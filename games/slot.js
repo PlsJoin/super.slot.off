@@ -1,15 +1,15 @@
 "use strict";
 const BETS = [20,40,60,100,200,400,600,1000,2000,5000];
 const SYMBOLS = {
-  lemon:{name:"レモン",weight:20,pay:2,svg:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="34" ry="25" fill="#f4c20d" transform="rotate(-24 50 58)"/><path d="M62 28c9-12 24-13 30-12-2 9-9 22-24 24z" fill="#2e9e57"/><ellipse cx="39" cy="49" rx="12" ry="7" fill="#ffe680" transform="rotate(-24 39 49)"/></svg>'},
-  cherry:{name:"さくらんぼ",weight:18,pay:2,svg:'<svg viewBox="0 0 100 100"><path d="M38 58C45 35 62 22 82 16M64 66c2-20 8-35 18-50" fill="none" stroke="#287a3d" stroke-width="6" stroke-linecap="round"/><path d="M70 14c10-8 24-7 28-5-4 9-14 18-28 15z" fill="#35a852"/><circle cx="34" cy="70" r="20" fill="#c81f2d"/><circle cx="68" cy="74" r="19" fill="#e02b37"/><circle cx="27" cy="62" r="6" fill="#ffb3ba"/><circle cx="61" cy="66" r="5" fill="#ffc0c6"/></svg>'},
-  star:{name:"星",weight:14,pay:4,svg:'<svg viewBox="0 0 100 100"><path d="M50 5l13 29 32 4-24 21 7 32-28-17-28 17 7-32L5 38l32-4z" fill="#f2b705" stroke="#9a6a00" stroke-width="4" stroke-linejoin="round"/><path d="M50 18l8 18-8 34-8-34z" fill="#ffe066" opacity=".75"/></svg>'},
-  bell:{name:"鈴",weight:11,pay:7,svg:'<svg viewBox="0 0 100 100"><path d="M50 12a8 8 0 110 16 8 8 0 010-16z" fill="#8a6a24"/><path d="M50 24c18 0 29 13 29 34l7 18H14l7-18c0-21 11-34 29-34z" fill="#e5b83b" stroke="#8a6a24" stroke-width="4"/><path d="M25 66h50" stroke="#fff0a8" stroke-width="6"/><circle cx="50" cy="86" r="8" fill="#8a6a24"/></svg>'},
-  bar:{name:"BAR",weight:12,pay:6,svg:'<svg viewBox="0 0 100 100"><rect x="8" y="28" width="84" height="44" rx="7" fill="#171717" stroke="#d8b45a" stroke-width="5"/><text x="50" y="62" text-anchor="middle" font-family="Arial Black,Arial" font-size="27" font-weight="900" fill="#fff6d8" letter-spacing="2">BAR</text></svg>'},
-  diamond:{name:"宝石",weight:8,pay:14,svg:'<svg viewBox="0 0 100 100"><path d="M25 18h50l17 25-42 47L8 43z" fill="#62c7e8" stroke="#176b8a" stroke-width="4" stroke-linejoin="round"/><path d="M8 43h84M25 18l17 25 8-25 8 25 17-25M42 43l8 47 8-47" fill="none" stroke="#e8fbff" stroke-width="4" stroke-linejoin="round"/></svg>'},
-  seven:{name:"7",weight:4,pay:45,svg:'<svg viewBox="0 0 100 100"><text x="50" y="82" text-anchor="middle" font-family="Arial Black,Arial" font-size="88" font-weight="900" fill="#c81f2d" stroke="#fff6d8" stroke-width="3">7</text></svg>'},
-  wild:{name:"ワイルド",weight:3,pay:180,svg:'<svg viewBox="0 0 100 100"><path d="M50 3l9 25 25-12-13 24 27 7-25 12 18 20-28-5-3 27-14-24-24 14 7-27-27 3 20-18-24-14 27-3z" fill="#173d29" stroke="#d8b45a" stroke-width="4" stroke-linejoin="round"/><text x="50" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="#f3d98b">ワイルド</text></svg>'},
-  scatter:{name:"ボーナス",weight:2,pay:null,svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#c63b32" stroke="#f3d98b" stroke-width="6"/><circle cx="50" cy="50" r="31" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="6 5"/><text x="50" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#fff6d8">ボーナス</text></svg>'}
+  lemon:{name:"レモン",weight:20,pays:[3,7,20],svg:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="34" ry="25" fill="#f4c20d" transform="rotate(-24 50 58)"/><path d="M62 28c9-12 24-13 30-12-2 9-9 22-24 24z" fill="#2e9e57"/><ellipse cx="39" cy="49" rx="12" ry="7" fill="#ffe680" transform="rotate(-24 39 49)"/></svg>'},
+  cherry:{name:"さくらんぼ",weight:18,pays:[3,7,20],svg:'<svg viewBox="0 0 100 100"><path d="M38 58C45 35 62 22 82 16M64 66c2-20 8-35 18-50" fill="none" stroke="#287a3d" stroke-width="6" stroke-linecap="round"/><path d="M70 14c10-8 24-7 28-5-4 9-14 18-28 15z" fill="#35a852"/><circle cx="34" cy="70" r="20" fill="#c81f2d"/><circle cx="68" cy="74" r="19" fill="#e02b37"/><circle cx="27" cy="62" r="6" fill="#ffb3ba"/><circle cx="61" cy="66" r="5" fill="#ffc0c6"/></svg>'},
+  star:{name:"星",weight:14,pays:[5,14,35],svg:'<svg viewBox="0 0 100 100"><path d="M50 5l13 29 32 4-24 21 7 32-28-17-28 17 7-32L5 38l32-4z" fill="#f2b705" stroke="#9a6a00" stroke-width="4" stroke-linejoin="round"/><path d="M50 18l8 18-8 34-8-34z" fill="#ffe066" opacity=".75"/></svg>'},
+  bell:{name:"鈴",weight:11,pays:[7,20,55],svg:'<svg viewBox="0 0 100 100"><path d="M50 12a8 8 0 110 16 8 8 0 010-16z" fill="#8a6a24"/><path d="M50 24c18 0 29 13 29 34l7 18H14l7-18c0-21 11-34 29-34z" fill="#e5b83b" stroke="#8a6a24" stroke-width="4"/><path d="M25 66h50" stroke="#fff0a8" stroke-width="6"/><circle cx="50" cy="86" r="8" fill="#8a6a24"/></svg>'},
+  bar:{name:"BAR",weight:12,pays:[6,16,40],svg:'<svg viewBox="0 0 100 100"><rect x="8" y="28" width="84" height="44" rx="7" fill="#171717" stroke="#d8b45a" stroke-width="5"/><text x="50" y="62" text-anchor="middle" font-family="Arial Black,Arial" font-size="27" font-weight="900" fill="#fff6d8" letter-spacing="2">BAR</text></svg>'},
+  diamond:{name:"宝石",weight:8,pays:[12,40,130],svg:'<svg viewBox="0 0 100 100"><path d="M25 18h50l17 25-42 47L8 43z" fill="#62c7e8" stroke="#176b8a" stroke-width="4" stroke-linejoin="round"/><path d="M8 43h84M25 18l17 25 8-25 8 25 17-25M42 43l8 47 8-47" fill="none" stroke="#e8fbff" stroke-width="4" stroke-linejoin="round"/></svg>'},
+  seven:{name:"7",weight:4,pays:[35,130,600],svg:'<svg viewBox="0 0 100 100"><text x="50" y="82" text-anchor="middle" font-family="Arial Black,Arial" font-size="88" font-weight="900" fill="#c81f2d" stroke="#fff6d8" stroke-width="3">7</text></svg>'},
+  wild:{name:"ワイルド",weight:3,pays:[130,600,2500],svg:'<svg viewBox="0 0 100 100"><path d="M50 3l9 25 25-12-13 24 27 7-25 12 18 20-28-5-3 27-14-24-24 14 7-27-27 3 20-18-24-14 27-3z" fill="#173d29" stroke="#d8b45a" stroke-width="4" stroke-linejoin="round"/><text x="50" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="#f3d98b">ワイルド</text></svg>'},
+  scatter:{name:"ボーナス",weight:2,pays:null,svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#c63b32" stroke="#f3d98b" stroke-width="6"/><circle cx="50" cy="50" r="31" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="6 5"/><text x="50" y="58" text-anchor="middle" font-size="18" font-weight="900" fill="#fff6d8">ボーナス</text></svg>'}
 };
 const BAG = [];
 Object.entries(SYMBOLS).forEach(([key,s])=>{ for(let i=0;i<s.weight;i++) BAG.push(key); });
@@ -42,16 +42,24 @@ function makeGrid(){
 }
 function evaluate(grid,totalBet,multiplier){
   const wins=[]; let total=0;
-  for(let col=0;col<5;col++){
-    const cells=[grid[0][col],grid[1][col],grid[2][col]];
-    if(cells.includes("scatter")) continue;
-    const nonWild=cells.filter(k=>k!=="wild");
-    let symbol=null;
-    if(nonWild.length===0) symbol="wild";
-    else if(nonWild.every(k=>k===nonWild[0])) symbol=nonWild[0];
-    if(symbol){
-      const amount=SYMBOLS[symbol].pay*totalBet*multiplier;
-      wins.push({column:col+1,symbol,amount,cells:[[0,col],[1,col],[2,col]]});
+  for(let row=0;row<3;row++){
+    let symbol=null, count=0;
+    for(let col=0;col<5;col++){
+      const key=grid[row][col];
+      if(key==="scatter") break;
+      if(symbol===null){
+        if(key!=="wild") symbol=key;
+        count++;
+      }else if(key===symbol || key==="wild"){
+        count++;
+      }else break;
+    }
+    if(symbol===null && count>=3) symbol="wild";
+    if(symbol && count>=3){
+      const amount=SYMBOLS[symbol].pays[count-3]*totalBet*multiplier;
+      const cells=[];
+      for(let col=0;col<count;col++) cells.push([row,col]);
+      wins.push({row:row+1,symbol,count,amount,cells});
       total+=amount;
     }
   }
@@ -86,7 +94,6 @@ function render(){
   $("balance").textContent = fmt(state.balance);
   $("betDisplay").textContent = fmt(bet());
   $("betValue").textContent = fmt(bet());
-  $("freeDisplay").textContent = fmt(state.freeSpins);
   $("soundBtn").textContent = state.sound ? "音 オン" : "音 オフ";
   $("soundBtn").classList.toggle("on",state.sound);
   $("turboBtn").classList.toggle("on",state.turbo);
@@ -96,7 +103,7 @@ function render(){
   $("betDown").disabled = locked || state.betIndex <= 0;
   $("betUp").disabled = locked || state.betIndex >= BETS.length - 1;
   $("spinBtn").disabled = spinning || (state.freeSpins === 0 && state.balance < bet());
-  $("spinBtn").textContent = spinning ? "回転中" : state.freeSpins > 0 ? "無料回転" : "回す";
+  $("spinBtn").textContent = spinning ? "回転中" : state.freeSpins > 0 ? "無料回転 残り"+state.freeSpins : "回す";
 }
 function setMessage(text){ $("message").textContent = text; }
 function beep(freq,duration,type,volume){
@@ -117,7 +124,6 @@ function playWinSound(big){
 }
 function clearHighlights(){
   document.querySelectorAll(".cell.win,.cell.scatter-win").forEach(el=>el.classList.remove("win","scatter-win"));
-  document.querySelectorAll(".reel.win-col").forEach(el=>el.classList.remove("win-col"));
 }
 function animateReels(grid){
   return new Promise(resolve=>{
@@ -150,9 +156,7 @@ function animateReels(grid){
 }
 function showWins(result){
   clearHighlights();
-  const reels=[...$("reels").children];
   result.wins.forEach(win=>{
-    reels[win.column-1].classList.add("win-col");
     win.cells.forEach(([row,col])=>finalCells[row][col].classList.add("win"));
   });
   if(result.scatterCells.length>=3) result.scatterCells.forEach(([row,col])=>finalCells[row][col].classList.add("scatter-win"));
@@ -216,7 +220,7 @@ async function spin(){
     setMessage("ボーナス図柄"+result.scatterCells.length+"個　無料回転10回");
   }else if(result.wins.length){
     const best = result.wins.reduce((a,b)=>a.amount>b.amount?a:b);
-    setMessage(result.wins.length+"列そろった　配当 "+fmt(result.total));
+    setMessage("横列が"+result.wins.length+"つそろった　配当 "+fmt(result.total));
   }else if(result.total > 0){
     setMessage("配当 "+fmt(result.total));
   }else{
@@ -252,17 +256,16 @@ function openModal(title,html){
 }
 function closeModal(){ $("modalBg").classList.remove("show"); }
 function paytableHTML(){
-  const rows=Object.entries(SYMBOLS).filter(([,s])=>s.pay).sort((a,b)=>b[1].pay-a[1].pay).map(([,s])=>
-    "<tr><td><div class='pay-symbol'>"+s.svg+"<span>"+s.name+"</span></div></td><td>"+s.pay+"倍</td></tr>").join("");
-  return "<p>縦の列で同じ図柄が3つそろうと、その列ごとに配当が付きます。複数列そろえば合計されます。ワイルドはボーナス以外の図柄の代わりになります。</p>"+
-  "<table><thead><tr><th>図柄</th><th>1列そろい</th></tr></thead><tbody>"+rows+"</tbody></table>"+
-  "<h3>ボーナス</h3><p>ボーナス図柄が画面内に3個以上出ると無料回転10回に入ります。あわせて総ベットの2倍、4個で10倍、5個以上で50倍を支払います。無料回転中の配当は2倍です。</p>"+
-  "<p class='note'>結果は回転開始時に決まります。</p>";
+  const rows=Object.entries(SYMBOLS).filter(([,s])=>s.pays).sort((a,b)=>b[1].pays[2]-a[1].pays[2]).map(([,s])=>
+    "<tr><td><div class='pay-symbol'>"+s.svg+"<span>"+s.name+"</span></div></td><td>"+s.pays[0]+"倍</td><td>"+s.pays[1]+"倍</td><td>"+s.pays[2]+"倍</td></tr>").join("");
+  return "<p>横の列で、左から同じ図柄が3つ以上そろうと配当です。3つの横列それぞれで判定し、複数そろえば合計されます。ワイルドはボーナス以外の図柄の代わりになります。倍率は総ベットに対する倍率です。</p>"+
+  "<table><thead><tr><th>図柄</th><th>3個</th><th>4個</th><th>5個</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+  "<h3>ボーナス</h3><p>ボーナス図柄が画面内に3個以上出ると無料回転10回に入ります。あわせて総ベットの2倍、4個で10倍、5個以上で50倍を支払います。無料回転中の配当は2倍です。</p>";
 }
 function helpHTML(){
   return "<h3>遊び方</h3><ul>"+
   "<li>ベットを選び、「回す」を押します。</li>"+
-  "<li>縦の列で同じ図柄が3つそろうと配当です。複数列なら合計されます。</li>"+
+  "<li>横の列で、左から同じ図柄が3つ以上そろうと配当です。3つの横列それぞれで判定します。</li>"+
   "<li>ワイルドはボーナス以外の図柄の代わりになります。</li>"+
   "<li>ボーナス図柄3個以上で無料回転10回、配当2倍です。</li>"+
   "<li>自動は10回連続で回ります。もう一度押すと止まります。</li>"+
@@ -274,7 +277,7 @@ function historyHTML(){
   const canRescue = state.balance < BETS[0] && state.rescueDate !== today;
   const rows = state.history.length ? state.history.map(h=>
     "<div class='history-row'><span>"+h.time+(h.free?"　無料回転":"")+(h.awarded?"　無料回転＋10":"")+"</span><span>ベット "+fmt(h.bet)+"</span><strong>配当 "+fmt(h.win)+"</strong></div>"
-  ).join("") : "<p class='note'>履歴はまだありません。</p>";
+  ).join("") : "<p>履歴はまだありません。</p>";
   return ""+
     (canRescue ? "<p><button class='ghost on' id='rescueBtn' type='button'>1,000補充する</button></p>" : "")+
     "<h3>直近の履歴</h3>"+rows;

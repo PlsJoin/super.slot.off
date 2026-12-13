@@ -9,7 +9,7 @@
 <body>
 <div class="app">
   <header>
-    <div class="brand">supercasino<small>スロット</small></div>
+    <div class="brand">supercasino</div>
     <div class="spacer"></div>
     <a class="ghost home-link" href="../index.html">← ホームに戻る</a>
     <button class="ghost" id="soundBtn" type="button">音 オン</button>
@@ -32,21 +32,17 @@
       <div class="controls">
         <div class="control-box" aria-label="ベット調整">
           <button class="round" id="betDown" type="button" aria-label="ベットを下げる">−</button>
-          <div class="bet-value"><small>ベット</small><span id="betValue">100</span></div>
+          <div class="bet-value"><span id="betValue">100</span></div>
           <button class="round" id="betUp" type="button" aria-label="ベットを上げる">＋</button>
         </div>
-        <button class="toggle" id="payBtn" type="button"><small>確認</small>配当表</button>
+        <button class="toggle" id="payBtn" type="button">配当表</button>
         <button class="spin" id="spinBtn" type="button">回す</button>
-        <button class="toggle" id="turboBtn" type="button"><small>演出</small>高速</button>
-        <button class="toggle" id="autoBtn" type="button"><small>自動</small><span id="autoLabel">切</span></button>
+        <button class="toggle" id="turboBtn" type="button">高速</button>
+        <button class="toggle" id="autoBtn" type="button">自動 <span id="autoLabel">切</span></button>
       </div>
     </section>
   </main>
 
-  <footer>
-    <a class="home-link" href="../index.html">← ホームに戻る</a><span>縦の列がそろうと配当</span>
-    <span>無料回転 <b id="freeDisplay">0</b></span>
-  </footer>
 </div>
 
 <div class="bigwin" id="bigWin" role="status" aria-live="polite">
