@@ -112,3 +112,45 @@ a.ghost{text-decoration:none;display:inline-flex;align-items:center}
 
 .meter{background:linear-gradient(180deg,#050706,#151a16 50%,#050706);border-color:#3c453e;box-shadow:inset 0 8px 16px rgba(0,0,0,.85),inset 0 -8px 16px rgba(0,0,0,.85)}
 .meter strong{font-family:"Courier New",monospace;letter-spacing:.04em;text-shadow:0 0 8px rgba(243,217,139,.35)}
+
+/* スマホ操作・表示調整 */
+html,body,a,button{touch-action:manipulation}
+a,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+a:active,button:active:not(:disabled){filter:brightness(1.18)}
+.app{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{flex-wrap:wrap}
+.ghost,.home-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.round{width:48px;height:48px;flex:none}
+.toggle{min-height:52px}
+.close{width:44px;height:44px;flex:none}
+.credit-mark{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;background:#000;color:#fff;padding:6px 12px;font-size:13px;letter-spacing:.04em}
+@media(max-width:640px){
+  :root{--cell:min(17.2vw,15dvh)}
+  .app{grid-template-rows:auto auto;padding:8px 8px calc(76px + env(safe-area-inset-bottom))}
+  header{gap:7px;min-height:0}
+  .brand{flex:1 1 auto;font-size:clamp(25px,8vw,34px)}
+  .spacer{display:none}
+  .home-link{flex:0 0 auto;padding:8px 12px}
+  header .ghost:not(.home-link){flex:1 1 0;padding:8px 6px;font-size:13px}
+  main{place-items:start center}
+  .machine{padding:9px}
+  .window{padding:7px}
+  .reels{gap:5px}
+  .cell .name{font-size:11px}
+  .message{min-height:38px;padding:7px 2px 1px}
+  .meters{gap:6px}
+  .meter{padding:7px 4px}
+  .meter span{font-size:13px}
+  .meter strong{font-size:clamp(19px,6vw,26px)}
+  .controls{grid-template-columns:1fr 1fr;grid-template-areas:"bet bet" "spin spin" "pay turbo" "auto auto";gap:8px;margin-top:10px}
+  .control-box{grid-area:bet;justify-content:space-between;padding:6px}
+  #payBtn{grid-area:pay}
+  #spinBtn{grid-area:spin;min-height:64px}
+  #turboBtn{grid-area:turbo}
+  #autoBtn{grid-area:auto}
+  .bet-value{min-width:72px;font-size:19px}
+  .toggle{min-width:0;width:100%;padding:8px;font-size:15px}
+  .modal{padding:16px}
+  .modal-bg{padding:10px}
+  th,td{padding:8px 5px}
+}
