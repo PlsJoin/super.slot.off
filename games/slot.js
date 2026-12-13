@@ -105,11 +105,60 @@ function render(){
   $("spinBtn").textContent = spinning ? "回転中" : state.freeSpins > 0 ? "無料回転 残り"+state.freeSpins : "回す";
 }
 function setMessage(text){ $("message").textContent = text; }
+let audioBus = null;
 function ensureAudio(){
   if(!state.sound) return null;
   try{
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if(audioCtx.state === "suspended") audioCtx.resume();
+    if(!audioBus){
+      const ctx = audioCtx;
+      const input = ctx.createGain();
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -18;
+      compressor.knee.value = 18;
+      compressor.ratio.value = 5;
+      compressor.attack.value = .004;
+      compressor.release.value = .18;
+      const master = ctx.createGain();
+      master.gain.value = .92;
+      input.connect(compressor);
+      compressor.connect(master);
+      master.connect(ctx.destination);
+
+      const reverb = ctx.createConvolver();
+      const length = Math.floor(ctx.sampleRate * 1.9);
+      const impulse = ctx.createBuffer(2,length,ctx.sampleRate);
+      for(let ch=0;ch<2;ch++){
+        const data = impulse.getChannelData(ch);
+        for(let i=0;i<length;i++){
+          data[i] = (Math.random()*2-1) * Math.pow(1-i/length,2.7);
+        }
+      }
+      reverb.buffer = impulse;
+      const reverbGain = ctx.createGain();
+      reverbGain.gain.value = .24;
+      input.connect(reverb);
+      reverb.connect(reverbGain);
+      reverbGain.connect(compressor);
+
+      const delay = ctx.createDelay(.5);
+      delay.delayTime.value = .19;
+      const delayFilter = ctx.createBiquadFilter();
+      delayFilter.type = "lowpass";
+      delayFilter.frequency.value = 3600;
+      const feedback = ctx.createGain();
+      feedback.gain.value = .18;
+      const delayGain = ctx.createGain();
+      delayGain.gain.value = .1;
+      input.connect(delay);
+      delay.connect(delayFilter);
+      delayFilter.connect(feedback);
+      feedback.connect(delay);
+      delayFilter.connect(delayGain);
+      delayGain.connect(compressor);
+      audioBus = input;
+    }
     return audioCtx;
   }catch(e){ return null; }
 }
@@ -120,37 +169,106 @@ function beep(freq,duration,type,volume){
     osc.type = type || "sine"; osc.frequency.value = freq;
     gain.gain.setValueAtTime(volume || .05,ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime + duration);
-    osc.connect(gain); gain.connect(ctx.destination);
+    osc.connect(gain); gain.connect(audioBus);
     osc.start(); osc.stop(ctx.currentTime + duration);
   }catch(e){}
 }
-function pianoNote(freq,startTime,duration,volume){
-  const ctx = audioCtx; if(!ctx) return;
+function pianoNote(freq,startTime,duration,volume,pan){
+  const ctx = audioCtx; if(!ctx || !audioBus) return;
   const master = ctx.createGain();
   const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass"; filter.frequency.setValueAtTime(Math.min(5200,freq*6),startTime);
-  filter.frequency.exponentialRampToValueAtTime(Math.max(900,freq*2),startTime + duration);
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(Math.min(6800,freq*7),startTime);
+  filter.frequency.exponentialRampToValueAtTime(Math.max(1100,freq*2.2),startTime + duration);
+  filter.Q.value = .45;
   master.gain.setValueAtTime(0,startTime);
-  master.gain.linearRampToValueAtTime(volume,startTime + .006);
-  master.gain.exponentialRampToValueAtTime(volume*.28,startTime + .16);
+  master.gain.linearRampToValueAtTime(volume,startTime + .005);
+  master.gain.exponentialRampToValueAtTime(volume*.34,startTime + .14);
+  master.gain.exponentialRampToValueAtTime(volume*.12,startTime + duration*.58);
   master.gain.exponentialRampToValueAtTime(.0001,startTime + duration);
-  master.connect(filter); filter.connect(ctx.destination);
-  [[1,"triangle",1],[2,"sine",.42],[3,"sine",.16],[4,"sine",.06]].forEach(([mult,type,level])=>{
+  master.connect(filter);
+  if(ctx.createStereoPanner){
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = pan || 0;
+    filter.connect(panner);
+    panner.connect(audioBus);
+  }else{
+    filter.connect(audioBus);
+  }
+  [[1,"triangle",1,0],[2,"sine",.46,2],[3,"sine",.2,-3],[4.01,"sine",.075,4],[5.02,"sine",.028,-5]].forEach(([mult,type,level,detune])=>{
     const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = type; osc.frequency.setValueAtTime(freq*mult,startTime);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq*mult,startTime);
+    osc.detune.value = detune;
     gain.gain.value = level;
     osc.connect(gain); gain.connect(master);
-    osc.start(startTime); osc.stop(startTime + duration + .03);
+    osc.start(startTime); osc.stop(startTime + duration + .04);
+  });
+  const noiseLength = Math.max(1,Math.floor(ctx.sampleRate*.035));
+  const noiseBuffer = ctx.createBuffer(1,noiseLength,ctx.sampleRate);
+  const noiseData = noiseBuffer.getChannelData(0);
+  for(let i=0;i<noiseLength;i++) noiseData[i] = (Math.random()*2-1) * (1-i/noiseLength);
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuffer;
+  const noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = "bandpass";
+  noiseFilter.frequency.value = Math.min(5200,Math.max(1400,freq*3));
+  noiseFilter.Q.value = .8;
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(volume*.12,startTime);
+  noiseGain.gain.exponentialRampToValueAtTime(.0001,startTime + .045);
+  noise.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(audioBus);
+  noise.start(startTime);
+}
+function coinSparkle(freq,startTime,volume,pan){
+  const ctx = audioCtx; if(!ctx || !audioBus) return;
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0,startTime);
+  master.gain.linearRampToValueAtTime(volume,startTime + .004);
+  master.gain.exponentialRampToValueAtTime(.0001,startTime + .34);
+  let destination = audioBus;
+  if(ctx.createStereoPanner){
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = pan || 0;
+    panner.connect(audioBus);
+    destination = panner;
+  }
+  master.connect(destination);
+  [[1,.7],[2.76,.34],[5.4,.16],[8.9,.06]].forEach(([mult,level])=>{
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq*mult,startTime);
+    gain.gain.value = level;
+    osc.connect(gain); gain.connect(master);
+    osc.start(startTime); osc.stop(startTime + .38);
   });
 }
-function playWinSound(big){
+function playWinSound(ratio,freeAwarded){
   const ctx = ensureAudio(); if(!ctx) return;
-  const notes = big
-    ? [523.25,659.25,783.99,1046.5,1318.5,1567.98,2093]
-    : [523.25,659.25,783.99,1046.5];
-  const start = ctx.currentTime + .02;
-  notes.forEach((freq,i)=>pianoNote(freq,start + i*.105,big ? 1.15 : .82,big ? .16 : .13));
-  if(big) [261.63,329.63,392,523.25].forEach(freq=>pianoNote(freq,start + notes.length*.105,1.5,.09));
+  const tier = freeAwarded || ratio >= 50 ? 3 : ratio >= 20 ? 2 : ratio >= 5 ? 1 : 0;
+  const scale = [523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093];
+  const counts = [5,7,9,11];
+  const count = counts[tier];
+  const start = ctx.currentTime + .025;
+  const step = tier >= 2 ? .092 : .108;
+  pianoNote(130.81,start,1.35,.11,-.12);
+  pianoNote(196,start,1.25,.075,.12);
+  for(let i=0;i<count;i++){
+    const t = start + i*step;
+    const pan = -0.34 + (i/Math.max(1,count-1))*.68;
+    pianoNote(scale[i],t,1.05 + tier*.16,.13 + tier*.012,pan);
+    if(i >= 2) coinSparkle(scale[i]*2,t + .018,.026 + tier*.006,-pan*.75);
+  }
+  const chordTime = start + count*step + .035;
+  const chord = tier >= 2 ? [261.63,329.63,392,523.25,659.25] : [261.63,329.63,392,523.25];
+  chord.forEach((freq,i)=>pianoNote(freq,chordTime,1.65 + tier*.18,.085 + tier*.008,-.24 + i*.12));
+  coinSparkle(2093,chordTime + .02,.045,-.28);
+  coinSparkle(2637,chordTime + .09,.038,.28);
+  if(tier >= 2){
+    [1567.98,1760,2093,2637.02].forEach((freq,i)=>{
+      coinSparkle(freq,chordTime + .16 + i*.075,.032,i%2 ? .38 : -.38);
+    });
+  }
 }
 function clearHighlights(){
   document.querySelectorAll(".cell.win,.cell.scatter-win").forEach(el=>el.classList.remove("win","scatter-win"));
@@ -249,7 +367,7 @@ async function spin(){
   state.history = state.history.slice(0,50);
   saveState();
 
-  if(result.total > 0) playWinSound(result.total >= totalBet*20);
+  if(result.total > 0) playWinSound(result.total / Math.max(1,totalBet),result.freeAwarded);
   if(result.freeAwarded){
     setMessage("ボーナス図柄"+result.scatterCells.length+"個　無料回転10回");
   }else if(result.wins.length){
