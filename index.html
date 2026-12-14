@@ -32,11 +32,20 @@ header{display:flex;align-items:flex-end;gap:14px}
 .strip span{display:flex;align-items:center;justify-content:center;height:var(--dh);font-family:"Courier New",monospace;font-size:clamp(19px,5.4vw,54px);line-height:1;font-weight:900;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.45)}
 .comma{flex:0 0 .42em;display:flex;align-items:flex-end;justify-content:center;padding:0 0 7px;font-family:"Courier New",monospace;font-size:clamp(22px,5vw,34px);line-height:1;font-weight:1000;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.55)}
 .unit{font-size:15px;font-weight:900;color:var(--gold2)}
-.transfer{display:flex;flex-direction:column;gap:8px}
-.transfer-row{display:flex;gap:8px;flex-wrap:wrap}
-.transfer button{min-height:40px;border:1px solid var(--line);background:linear-gradient(180deg,#1b2a20,#0b130e);color:var(--gold2);padding:8px 14px;font-size:13px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
-.transfer textarea{display:none;width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);background:#050806;color:var(--cream);padding:9px;font:12px/1.5 monospace}
-.transfer textarea.show{display:block}
+.deposit-open{width:100%;min-height:58px;border:1px solid #8a6a24;background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03;font-size:22px;font-weight:1000;letter-spacing:.35em;text-indent:.35em;box-shadow:0 5px 0 #5d430d,inset 0 1px 0 #fff}
+.deposit-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.deposit-choice{min-height:104px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(216,180,90,.16),rgba(255,255,255,.03));color:var(--gold2);font-size:26px;font-weight:1000;letter-spacing:.18em;text-indent:.18em;box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.deposit-choice.selected{border-color:var(--gold2);background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03}
+.deposit-back{min-height:40px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--gold2);padding:8px 14px;font-size:13px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.code-input{width:100%;min-height:72px;border:1px solid var(--line);background:#050806;color:var(--cream);padding:10px;text-align:center;font-family:"Courier New",monospace;font-size:40px;font-weight:900;letter-spacing:.12em}
+.code-input::placeholder{color:rgba(255,246,216,.28)}
+.deposit-action{width:100%;min-height:54px;margin-top:12px;border:1px solid #8a6a24;background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03;font-size:18px;font-weight:1000;letter-spacing:.16em;text-indent:.16em;box-shadow:0 5px 0 #5d430d,inset 0 1px 0 #fff}
+.deposit-sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.deposit-sub button{min-height:46px;border:1px solid var(--line);background:linear-gradient(180deg,#1b2a20,#0b130e);color:var(--gold2);padding:8px 10px;font-size:14px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.deposit-msg{min-height:1.6em;margin:12px 0 0;color:var(--cream);font-size:14px;line-height:1.6;text-align:center}
+.pay-methods{display:grid;gap:12px;margin-top:14px}
+.pay-method{min-height:76px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));color:var(--cream);font-size:24px;font-weight:1000;letter-spacing:.08em;box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+.pay-method.selected{border-color:var(--gold2);background:linear-gradient(180deg,rgba(216,180,90,.28),rgba(216,180,90,.08));color:var(--gold2)}
 .about{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:13px 16px}
 .about h2{margin:0 0 5px;font-size:14px;color:var(--gold2);letter-spacing:.16em}
 .about p{margin:0;color:var(--cream);font-size:14px;line-height:1.75}
@@ -96,33 +105,7 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
     <div class="unit">チップ</div>
   </section>
 
-  <section class="transfer" aria-label="残高の移行と入金">
-    <div class="transfer-row">
-      <button id="depositOpen" type="button">入金</button>
-    </div>
-    <div id="depositPanel" style="display:none;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:12px">
-      <div class="transfer-row">
-        <button id="depositSerial" type="button">シリアルコード</button>
-        <button id="depositMoney" type="button">入金</button>
-      </div>
-      <div id="depositSerialBox" style="display:none;margin-top:10px">
-        <textarea id="balanceCode" aria-label="残高コード" placeholder="残高コード" style="display:block"></textarea>
-        <div class="transfer-row" style="margin-top:8px">
-          <button id="exportBalance" type="button">コードを出す</button>
-          <button id="copyBalance" type="button">コピー</button>
-          <button id="importBalance" type="button">残高に追加</button>
-        </div>
-      </div>
-      <div id="depositMoneyBox" style="display:none;margin-top:10px">
-        <div class="transfer-row">
-          <button type="button" data-deposit="1000">1,000</button>
-          <button type="button" data-deposit="5000">5,000</button>
-          <button type="button" data-deposit="10000">10,000</button>
-          <button type="button" data-deposit="50000">50,000</button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <button class="deposit-open" id="depositOpen" type="button">入金</button>
 
   <section class="about" aria-label="解説とクレジット">
     <h2>解説・クレジット</h2>
@@ -180,6 +163,45 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
   </main>
 </div>
 
+<div class="modal-bg" id="depositModalBg" role="dialog" aria-modal="true" aria-labelledby="depositTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="depositTitle">入金</h2>
+      <button class="close" id="depositClose" type="button" aria-label="閉じる">×</button>
+    </div>
+
+    <div id="depositHome">
+      <div class="deposit-choices">
+        <button class="deposit-choice" id="chooseCode" type="button">コード</button>
+        <button class="deposit-choice" id="choosePay" type="button">入金</button>
+      </div>
+    </div>
+
+    <div id="depositCode" hidden>
+      <button class="deposit-back" type="button" data-deposit-back>戻る</button>
+      <h3>コード</h3>
+      <input class="code-input" id="balanceCode" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000-000" aria-label="6桁コード">
+      <button class="deposit-action" id="importBalance" type="button">残高に追加</button>
+      <div class="deposit-sub">
+        <button id="exportBalance" type="button">自分の残高をコードにする</button>
+        <button id="copyBalance" type="button">コピー</button>
+      </div>
+      <p class="deposit-msg" id="codeMsg" aria-live="polite"></p>
+    </div>
+
+    <div id="depositPay" hidden>
+      <button class="deposit-back" type="button" data-deposit-back>戻る</button>
+      <h3>入金方法</h3>
+      <div class="pay-methods">
+        <button class="pay-method" type="button" data-pay="PayPay">PayPay</button>
+        <button class="pay-method" type="button" data-pay="PayPal">PayPal</button>
+        <button class="pay-method" type="button" data-pay="Itc">Itc</button>
+      </div>
+      <p class="deposit-msg" id="payMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
 function loadBalance(){
@@ -221,74 +243,102 @@ function renderBalance(){
     strip.style.transform = "translateY(" + (-Number(ch) * dh) + "px)";
   });
 }
-function transferCode(){
-  const raw = localStorage.getItem("supercasino-v1") || JSON.stringify({balance:loadBalance()});
-  return "SC1." + btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function encodeBalanceCode(amount){
+  const n = (amount * 7919 + 12345) % 1000000;
+  const text = String(n).padStart(6, "0");
+  return text.slice(0, 3) + "-" + text.slice(3);
 }
-const balanceCode = document.getElementById("balanceCode");
-function exportAndZero(){
-  const code = transferCode();
+function decodeBalanceCode(code){
+  const digits = String(code || "").replace(/\D/g, "");
+  if(digits.length !== 6) return null;
+  const n = Number(digits);
+  return ((n - 12345 + 1000000) * 17679) % 1000000;
+}
+function formatCodeInput(value){
+  const digits = String(value || "").replace(/\D/g, "").slice(0, 6);
+  return digits.length > 3 ? digits.slice(0, 3) + "-" + digits.slice(3) : digits;
+}
+function saveBalance(balance){
   try{
     const raw = localStorage.getItem("supercasino-v1");
-    const state = raw ? JSON.parse(raw) : {balance:0};
-    state.balance = 0;
+    const state = raw ? JSON.parse(raw) : {};
+    state.balance = Math.max(0, Math.round(balance));
     const next = JSON.stringify(state);
     localStorage.setItem("supercasino-v1", next);
     localStorage.setItem("supercasino-v1-backup", next);
   }catch(e){}
   renderBalance();
-  return code;
 }
+function addBalance(amount){
+  saveBalance(loadBalance() + amount);
+}
+const balanceCode = document.getElementById("balanceCode");
+const codeMsg = document.getElementById("codeMsg");
+balanceCode.addEventListener("input", function(){
+  balanceCode.value = formatCodeInput(balanceCode.value);
+});
 document.getElementById("exportBalance").addEventListener("click", function(){
-  balanceCode.value = exportAndZero();
-  balanceCode.classList.add("show");
+  const balance = loadBalance();
+  if(balance > 999999){
+    codeMsg.textContent = "残高が999,999を超えているため、6桁コードにできません。";
+    return;
+  }
+  balanceCode.value = encodeBalanceCode(balance);
+  saveBalance(0);
+  codeMsg.textContent = "コードを発行しました。元の残高は0になりました。";
   balanceCode.select();
 });
 document.getElementById("copyBalance").addEventListener("click", function(){
-  if(!balanceCode.value) balanceCode.value = exportAndZero();
-  balanceCode.classList.add("show");
+  if(balanceCode.value.replace(/\D/g, "").length !== 6){
+    codeMsg.textContent = "先にコードを発行してください。";
+    return;
+  }
   balanceCode.select();
   if(navigator.clipboard) navigator.clipboard.writeText(balanceCode.value);
   else document.execCommand("copy");
+  codeMsg.textContent = "コピーしました。";
 });
 document.getElementById("importBalance").addEventListener("click", function(){
-  balanceCode.classList.add("show");
-  const code = balanceCode.value;
-  if(!code) return;
-  try{
-    const body = code.trim().replace(/^SC1\./,"").replace(/-/g,"+").replace(/_/g,"/");
-    const raw = decodeURIComponent(escape(atob(body)));
-    const state = JSON.parse(raw);
-    if(state.balance == null) throw new Error("bad");
-    addBalance(Math.max(0, Math.round(Number(state.balance) || 0)));
-    alert("残高に追加しました");
-  }catch(e){ alert("コードが正しくありません"); }
+  const amount = decodeBalanceCode(balanceCode.value);
+  if(amount === null){
+    codeMsg.textContent = "6桁のコードを入力してください。";
+    return;
+  }
+  addBalance(amount);
+  balanceCode.value = "";
+  codeMsg.textContent = amount.toLocaleString("ja-JP") + "チップを残高に追加しました。";
 });
-function addBalance(amount){
-  try{
-    const raw = localStorage.getItem("supercasino-v1");
-    const state = raw ? JSON.parse(raw) : {balance:10000};
-    state.balance = Math.max(0, Math.round(Number(state.balance) || 0)) + amount;
-    const next = JSON.stringify(state);
-    localStorage.setItem("supercasino-v1", next);
-    localStorage.setItem("supercasino-v1-backup", next);
-  }catch(e){}
-  renderBalance();
+const depositModalBg = document.getElementById("depositModalBg");
+const depositHome = document.getElementById("depositHome");
+const depositCode = document.getElementById("depositCode");
+const depositPay = document.getElementById("depositPay");
+function showDepositView(view){
+  depositHome.hidden = view !== "home";
+  depositCode.hidden = view !== "code";
+  depositPay.hidden = view !== "pay";
 }
-const depositPanel = document.getElementById("depositPanel");
 document.getElementById("depositOpen").addEventListener("click", function(){
-  depositPanel.style.display = depositPanel.style.display === "none" ? "block" : "none";
+  showDepositView("home");
+  depositModalBg.classList.add("open");
 });
-document.getElementById("depositSerial").addEventListener("click", function(){
-  document.getElementById("depositSerialBox").style.display = "block";
-  document.getElementById("depositMoneyBox").style.display = "none";
+document.getElementById("depositClose").addEventListener("click", function(){
+  depositModalBg.classList.remove("open");
 });
-document.getElementById("depositMoney").addEventListener("click", function(){
-  document.getElementById("depositSerialBox").style.display = "none";
-  document.getElementById("depositMoneyBox").style.display = "block";
+depositModalBg.addEventListener("click", function(event){
+  if(event.target === depositModalBg) depositModalBg.classList.remove("open");
 });
-document.querySelectorAll("[data-deposit]").forEach(function(btn){
-  btn.addEventListener("click", function(){ addBalance(Number(btn.dataset.deposit)); });
+document.getElementById("chooseCode").addEventListener("click", function(){ showDepositView("code"); });
+document.getElementById("choosePay").addEventListener("click", function(){ showDepositView("pay"); });
+document.querySelectorAll("[data-deposit-back]").forEach(function(btn){
+  btn.addEventListener("click", function(){ showDepositView("home"); });
+});
+document.querySelectorAll("[data-pay]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-pay]").forEach(function(other){
+      other.classList.toggle("selected", other === btn);
+    });
+    document.getElementById("payMsg").textContent = btn.dataset.pay + "は準備中です。";
+  });
 });
 renderBalance();
 window.addEventListener("pageshow", renderBalance);
