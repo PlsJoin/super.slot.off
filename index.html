@@ -207,13 +207,26 @@ function transferCode(){
   return "SC1." + btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
 const balanceCode = document.getElementById("balanceCode");
+function exportAndZero(){
+  const code = transferCode();
+  try{
+    const raw = localStorage.getItem("supercasino-v1");
+    const state = raw ? JSON.parse(raw) : {balance:0};
+    state.balance = 0;
+    const next = JSON.stringify(state);
+    localStorage.setItem("supercasino-v1", next);
+    localStorage.setItem("supercasino-v1-backup", next);
+  }catch(e){}
+  renderBalance();
+  return code;
+}
 document.getElementById("exportBalance").addEventListener("click", function(){
-  balanceCode.value = transferCode();
+  balanceCode.value = exportAndZero();
   balanceCode.classList.add("show");
   balanceCode.select();
 });
 document.getElementById("copyBalance").addEventListener("click", function(){
-  if(!balanceCode.value) balanceCode.value = transferCode();
+  if(!balanceCode.value) balanceCode.value = exportAndZero();
   balanceCode.classList.add("show");
   balanceCode.select();
   if(navigator.clipboard) navigator.clipboard.writeText(balanceCode.value);
