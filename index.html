@@ -101,8 +101,27 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
       <button id="exportBalance" type="button">残高コードを出す</button>
       <button id="copyBalance" type="button">コピー</button>
       <button id="importBalance" type="button">残高コードを入れる</button>
+      <button id="depositOpen" type="button">入金</button>
     </div>
     <textarea id="balanceCode" aria-label="残高コード" placeholder="残高コード"></textarea>
+    <div id="depositPanel" style="display:none;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:12px">
+      <div class="transfer-row">
+        <button id="depositSerial" type="button">シリアルコード</button>
+        <button id="depositMoney" type="button">入金</button>
+      </div>
+      <div id="depositSerialBox" style="display:none;margin-top:10px">
+        <textarea id="serialCode" aria-label="シリアルコード" placeholder="シリアルコード" style="display:block"></textarea>
+        <div class="transfer-row" style="margin-top:8px"><button id="serialAdd" type="button">残高に追加</button></div>
+      </div>
+      <div id="depositMoneyBox" style="display:none;margin-top:10px">
+        <div class="transfer-row">
+          <button type="button" data-deposit="1000">1,000</button>
+          <button type="button" data-deposit="5000">5,000</button>
+          <button type="button" data-deposit="10000">10,000</button>
+          <button type="button" data-deposit="50000">50,000</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="about" aria-label="解説とクレジット">
@@ -245,6 +264,42 @@ document.getElementById("importBalance").addEventListener("click", function(){
     localStorage.setItem("supercasino-v1-backup", raw);
     renderBalance();
     alert("残高を移行しました");
+  }catch(e){ alert("コードが正しくありません"); }
+});
+function addBalance(amount){
+  try{
+    const raw = localStorage.getItem("supercasino-v1");
+    const state = raw ? JSON.parse(raw) : {balance:10000};
+    state.balance = Math.max(0, Math.round(Number(state.balance) || 0)) + amount;
+    const next = JSON.stringify(state);
+    localStorage.setItem("supercasino-v1", next);
+    localStorage.setItem("supercasino-v1-backup", next);
+  }catch(e){}
+  renderBalance();
+}
+const depositPanel = document.getElementById("depositPanel");
+document.getElementById("depositOpen").addEventListener("click", function(){
+  depositPanel.style.display = depositPanel.style.display === "none" ? "block" : "none";
+});
+document.getElementById("depositSerial").addEventListener("click", function(){
+  document.getElementById("depositSerialBox").style.display = "block";
+  document.getElementById("depositMoneyBox").style.display = "none";
+});
+document.getElementById("depositMoney").addEventListener("click", function(){
+  document.getElementById("depositSerialBox").style.display = "none";
+  document.getElementById("depositMoneyBox").style.display = "block";
+});
+document.querySelectorAll("[data-deposit]").forEach(function(btn){
+  btn.addEventListener("click", function(){ addBalance(Number(btn.dataset.deposit)); });
+});
+document.getElementById("serialAdd").addEventListener("click", function(){
+  const code = document.getElementById("serialCode").value.trim();
+  try{
+    const body = code.replace(/^SC1\./,"").replace(/-/g,"+").replace(/_/g,"/");
+    const state = JSON.parse(decodeURIComponent(escape(atob(body))));
+    if(state.balance == null) throw new Error("bad");
+    addBalance(Math.max(0, Math.round(Number(state.balance) || 0)));
+    alert("残高に追加しました");
   }catch(e){ alert("コードが正しくありません"); }
 });
 renderBalance();
