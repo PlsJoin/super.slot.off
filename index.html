@@ -94,6 +94,10 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
   <section class="about" aria-label="解説とクレジット">
     <h2>解説・クレジット</h2>
     <p>ブラウザで遊べるカジノゲーム集。チップはゲーム内だけのもので、現金や景品には交換できません。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button id="exportBalance" type="button">残高コードを出す</button>
+      <button id="importBalance" type="button">残高コードを入れる</button>
+    </div>
   </section>
 
   <main>
@@ -188,6 +192,29 @@ function renderBalance(){
     strip.style.transform = "translateY(" + (-Number(ch) * dh) + "px)";
   });
 }
+function transferCode(){
+  const raw = localStorage.getItem("supercasino-v1") || JSON.stringify({balance:loadBalance()});
+  return "SC1." + btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+document.getElementById("exportBalance").addEventListener("click", function(){
+  const code = transferCode();
+  if(navigator.clipboard) navigator.clipboard.writeText(code);
+  prompt("このコードを別の端末で入れてください", code);
+});
+document.getElementById("importBalance").addEventListener("click", function(){
+  const code = prompt("残高コードを入れてください");
+  if(!code) return;
+  try{
+    const body = code.trim().replace(/^SC1\./,"").replace(/-/g,"+").replace(/_/g,"/");
+    const raw = decodeURIComponent(escape(atob(body)));
+    const state = JSON.parse(raw);
+    if(state.balance == null) throw new Error("bad");
+    localStorage.setItem("supercasino-v1", raw);
+    localStorage.setItem("supercasino-v1-backup", raw);
+    renderBalance();
+    alert("残高を移行しました");
+  }catch(e){ alert("コードが正しくありません"); }
+});
 renderBalance();
 window.addEventListener("pageshow", renderBalance);
 window.addEventListener("resize", renderBalance);
