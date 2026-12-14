@@ -96,22 +96,22 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
     <div class="unit">チップ</div>
   </section>
 
-  <section class="transfer" aria-label="残高の移行">
+  <section class="transfer" aria-label="残高の移行と入金">
     <div class="transfer-row">
-      <button id="exportBalance" type="button">残高コードを出す</button>
-      <button id="copyBalance" type="button">コピー</button>
-      <button id="importBalance" type="button">残高コードを入れる</button>
       <button id="depositOpen" type="button">入金</button>
     </div>
-    <textarea id="balanceCode" aria-label="残高コード" placeholder="残高コード"></textarea>
     <div id="depositPanel" style="display:none;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:12px">
       <div class="transfer-row">
         <button id="depositSerial" type="button">シリアルコード</button>
         <button id="depositMoney" type="button">入金</button>
       </div>
       <div id="depositSerialBox" style="display:none;margin-top:10px">
-        <textarea id="serialCode" aria-label="シリアルコード" placeholder="シリアルコード" style="display:block"></textarea>
-        <div class="transfer-row" style="margin-top:8px"><button id="serialAdd" type="button">残高に追加</button></div>
+        <textarea id="balanceCode" aria-label="残高コード" placeholder="残高コード" style="display:block"></textarea>
+        <div class="transfer-row" style="margin-top:8px">
+          <button id="exportBalance" type="button">コードを出す</button>
+          <button id="copyBalance" type="button">コピー</button>
+          <button id="importBalance" type="button">残高に追加</button>
+        </div>
       </div>
       <div id="depositMoneyBox" style="display:none;margin-top:10px">
         <div class="transfer-row">
@@ -260,10 +260,8 @@ document.getElementById("importBalance").addEventListener("click", function(){
     const raw = decodeURIComponent(escape(atob(body)));
     const state = JSON.parse(raw);
     if(state.balance == null) throw new Error("bad");
-    localStorage.setItem("supercasino-v1", raw);
-    localStorage.setItem("supercasino-v1-backup", raw);
-    renderBalance();
-    alert("残高を移行しました");
+    addBalance(Math.max(0, Math.round(Number(state.balance) || 0)));
+    alert("残高に追加しました");
   }catch(e){ alert("コードが正しくありません"); }
 });
 function addBalance(amount){
@@ -291,16 +289,6 @@ document.getElementById("depositMoney").addEventListener("click", function(){
 });
 document.querySelectorAll("[data-deposit]").forEach(function(btn){
   btn.addEventListener("click", function(){ addBalance(Number(btn.dataset.deposit)); });
-});
-document.getElementById("serialAdd").addEventListener("click", function(){
-  const code = document.getElementById("serialCode").value.trim();
-  try{
-    const body = code.replace(/^SC1\./,"").replace(/-/g,"+").replace(/_/g,"/");
-    const state = JSON.parse(decodeURIComponent(escape(atob(body))));
-    if(state.balance == null) throw new Error("bad");
-    addBalance(Math.max(0, Math.round(Number(state.balance) || 0)));
-    alert("残高に追加しました");
-  }catch(e){ alert("コードが正しくありません"); }
 });
 renderBalance();
 window.addEventListener("pageshow", renderBalance);
