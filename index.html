@@ -33,6 +33,11 @@ header{display:flex;align-items:flex-end;gap:14px}
 .comma{flex:0 0 .42em;display:flex;align-items:flex-end;justify-content:center;padding:0 0 7px;font-family:"Courier New",monospace;font-size:clamp(22px,5vw,34px);line-height:1;font-weight:1000;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.55)}
 .unit{font-size:15px;font-weight:900;color:var(--gold2)}
 
+.balance-actions{display:flex;flex-direction:column;gap:8px}
+.transfer-open{align-self:flex-end;min-height:38px;border:1px solid rgba(216,180,90,.4);background:rgba(255,255,255,.04);color:var(--gold2);padding:7px 14px;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+@media(hover:hover){.transfer-open:hover{background:rgba(216,180,90,.14)}}
+.transfer-code{width:100%;min-height:64px;border:1px solid rgba(243,217,139,.55);background:linear-gradient(180deg,#030504,#0a0f0c);color:#fff8dc;padding:10px;text-align:center;font-family:"Courier New",monospace;font-size:24px;font-weight:900;letter-spacing:.08em;box-shadow:inset 0 8px 18px rgba(0,0,0,.85);outline:none}
+.transfer-divider{height:1px;margin:22px 0;background:linear-gradient(90deg,transparent,rgba(216,180,90,.45),transparent)}
 .deposit-open{width:100%;min-height:60px;border:1px solid #a07c2c;background:linear-gradient(180deg,#ffedb0 0%,#e3bc5e 48%,#b98a2e 52%,#8f671c 100%);color:#2a1c03;font-size:24px;font-weight:900;letter-spacing:.42em;text-indent:.42em;box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
 @media(hover:hover){.deposit-open:hover{filter:brightness(1.06)}}
 .modal.deposit-modal{width:min(620px,100%);max-height:92dvh;overflow-y:auto;padding:0;background:linear-gradient(180deg,#18251c 0%,#0d1711 34%,#070d09 100%);border:1px solid rgba(243,217,139,.55);box-shadow:0 30px 80px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,246,216,.14)}
@@ -158,7 +163,10 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
     <div class="unit">チップ</div>
   </section>
 
-  <button class="deposit-open" id="depositOpen" type="button">入金</button>
+  <div class="balance-actions">
+    <button class="deposit-open" id="depositOpen" type="button">入金</button>
+    <button class="transfer-open" id="transferOpen" type="button">残高を別の端末へ移行</button>
+  </div>
 
   <section class="about" aria-label="解説とクレジット">
     <h2>解説・クレジット</h2>
@@ -294,6 +302,37 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
         <button class="deposit-action" id="payConfirm" type="button">入金する</button>
         <p class="deposit-msg" id="payMsg" aria-live="polite"></p>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="transferModalBg" role="dialog" aria-modal="true" aria-labelledby="transferTitle">
+  <div class="modal deposit-modal">
+    <div class="deposit-head">
+      <div>
+        <p class="deposit-kicker">SUPERCASINO</p>
+        <h2 id="transferTitle">残高を移行</h2>
+        <p class="deposit-head-sub">別の端末へ残高を移すためのコードです。</p>
+      </div>
+      <button class="close" id="transferClose" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="deposit-body">
+      <h3 class="deposit-view-title">この端末から移す</h3>
+      <p class="deposit-view-lead">コードを出すと、この端末の残高は0になります。出したコードをコピーして、移す先の端末で入力してください。</p>
+      <button class="deposit-action" id="issueTransfer" type="button">移行コードを出す</button>
+      <div id="issuedTransfer" hidden>
+        <label class="code-label" for="issuedCode" style="margin-top:16px">移行コード</label>
+        <input class="transfer-code" id="issuedCode" readonly autocomplete="off" aria-label="移行コード">
+        <button class="deposit-action" id="copyTransfer" type="button">コードをコピー</button>
+      </div>
+      <p class="deposit-msg" id="transferMsg" aria-live="polite"></p>
+      <div class="transfer-divider"></div>
+      <h3 class="deposit-view-title">別の端末から受け取る</h3>
+      <p class="deposit-view-lead">移す元の端末で出したコードを入力すると、その残高がこの端末に追加されます。</p>
+      <label class="code-label" for="transferCode">移行コード</label>
+      <input class="transfer-code" id="transferCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SC-0000000-000000-0000" aria-label="移行コード">
+      <button class="deposit-action" id="useTransfer" type="button">移行コードを使う</button>
+      <p class="deposit-msg" id="receiveMsg" aria-live="polite"></p>
     </div>
   </div>
 </div>
@@ -481,6 +520,99 @@ document.getElementById("payConfirm").addEventListener("click", function(){
     return;
   }
   setMsg(payMsg, "決済は準備中です。", "err");
+});
+
+function transferChecksum(text){
+  let hash = 2166136261;
+  for(let i = 0; i < text.length; i++){
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(-6);
+}
+function makeTransferCode(amount){
+  const body = Math.round(amount).toString(36).toUpperCase().padStart(7, "0") + Math.floor(Math.random() * 1679616).toString(36).toUpperCase().padStart(4, "0");
+  const check = transferChecksum("supercasino-transfer:" + body);
+  return "SC-" + body.slice(0, 7) + "-" + body.slice(7) + check.slice(0, 2) + "-" + check.slice(2);
+}
+function readTransferCode(value){
+  const code = String(value || "").trim().toUpperCase().replace(/\s+/g, "");
+  const match = code.match(/^SC-([0-9A-Z]{7})-([0-9A-Z]{6})-([0-9A-Z]{4})$/);
+  if(!match) return null;
+  const body = match[1] + match[2].slice(0, 4);
+  const check = match[2].slice(4) + match[3];
+  if(transferChecksum("supercasino-transfer:" + body) !== check) return null;
+  const amount = parseInt(match[1], 36);
+  return Number.isSafeInteger(amount) && amount > 0 ? {code: code, amount: amount} : null;
+}
+const transferModalBg = document.getElementById("transferModalBg");
+const issuedTransfer = document.getElementById("issuedTransfer");
+const issuedCode = document.getElementById("issuedCode");
+const transferMsg = document.getElementById("transferMsg");
+const receiveMsg = document.getElementById("receiveMsg");
+function showIssuedTransfer(code){
+  issuedCode.value = code;
+  issuedTransfer.hidden = !code;
+}
+document.getElementById("transferOpen").addEventListener("click", function(){
+  try{ showIssuedTransfer(localStorage.getItem("supercasino-transfer-code") || ""); }catch(e){ showIssuedTransfer(""); }
+  setMsg(transferMsg, "", "");
+  setMsg(receiveMsg, "", "");
+  transferModalBg.classList.add("open");
+});
+document.getElementById("transferClose").addEventListener("click", function(){
+  transferModalBg.classList.remove("open");
+});
+transferModalBg.addEventListener("click", function(event){
+  if(event.target === transferModalBg) transferModalBg.classList.remove("open");
+});
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape") transferModalBg.classList.remove("open");
+});
+document.getElementById("issueTransfer").addEventListener("click", function(){
+  const amount = loadBalance();
+  if(amount <= 0){
+    setMsg(transferMsg, "移行できる残高がありません。", "err");
+    return;
+  }
+  const code = makeTransferCode(amount);
+  try{ localStorage.setItem("supercasino-transfer-code", code); }catch(e){}
+  saveBalance(0);
+  showIssuedTransfer(code);
+  setMsg(transferMsg, amount.toLocaleString("ja-JP") + "チップの移行コードを出しました。この端末の残高は0になりました。", "ok");
+});
+document.getElementById("copyTransfer").addEventListener("click", async function(){
+  if(!issuedCode.value) return;
+  try{
+    await navigator.clipboard.writeText(issuedCode.value);
+    setMsg(transferMsg, "移行コードをコピーしました。", "ok");
+  }catch(e){
+    issuedCode.focus();
+    issuedCode.select();
+    setMsg(transferMsg, "コードを選択しました。コピーしてください。", "ok");
+  }
+});
+document.getElementById("useTransfer").addEventListener("click", function(){
+  const input = document.getElementById("transferCode");
+  const parsed = readTransferCode(input.value);
+  if(!parsed){
+    setMsg(receiveMsg, "このコードは使えません。入力内容を確認してください。", "err");
+    return;
+  }
+  let used = [];
+  try{
+    used = JSON.parse(localStorage.getItem("supercasino-used-transfers") || "[]");
+    if(!Array.isArray(used)) used = [];
+  }catch(e){}
+  if(used.indexOf(parsed.code) !== -1){
+    setMsg(receiveMsg, "このコードはすでに使用されています。", "err");
+    return;
+  }
+  used.push(parsed.code);
+  try{ localStorage.setItem("supercasino-used-transfers", JSON.stringify(used)); }catch(e){}
+  addBalance(parsed.amount);
+  input.value = "";
+  setMsg(receiveMsg, parsed.amount.toLocaleString("ja-JP") + "チップを残高に追加しました。", "ok");
 });
 renderBalance();
 window.addEventListener("pageshow", renderBalance);
