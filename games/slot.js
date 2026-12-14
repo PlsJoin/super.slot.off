@@ -27,13 +27,19 @@ function defaultState(){
 }
 function loadState(){
   try{
-    const raw = localStorage.getItem("supercasino-v1");
+    const raw = localStorage.getItem("supercasino-v1") || localStorage.getItem("supercasino-v1-backup");
     if(!raw) return defaultState();
-    return Object.assign(defaultState(), JSON.parse(raw));
+    const loaded = Object.assign(defaultState(), JSON.parse(raw));
+    loaded.balance = Number.isFinite(Number(loaded.balance)) ? Math.max(0, Math.round(Number(loaded.balance))) : 10000;
+    return loaded;
   }catch(e){ return defaultState(); }
 }
 function saveState(){
-  try{ localStorage.setItem("supercasino-v1", JSON.stringify(state)); }catch(e){}
+  try{
+    const raw = JSON.stringify(state);
+    localStorage.setItem("supercasino-v1", raw);
+    localStorage.setItem("supercasino-v1-backup", raw);
+  }catch(e){}
 }
 function bet(){ return BETS[state.betIndex]; }
 function randomSymbol(){ return BAG[Math.floor(Math.random()*BAG.length)]; }
