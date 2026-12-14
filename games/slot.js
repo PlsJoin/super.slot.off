@@ -112,6 +112,7 @@ function render(){
 }
 function setMessage(text){ $("message").textContent = text; }
 let audioBus = null;
+let noiseBuffer = null;
 function ensureAudio(){
   if(!state.sound) return null;
   try{
@@ -120,160 +121,164 @@ function ensureAudio(){
     if(!audioBus){
       const ctx = audioCtx;
       const input = ctx.createGain();
+      input.gain.value = .9;
+      const toneFilter = ctx.createBiquadFilter();
+      toneFilter.type = "lowpass";
+      toneFilter.frequency.value = 5200;
+      toneFilter.Q.value = .35;
       const compressor = ctx.createDynamicsCompressor();
-      compressor.threshold.value = -18;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 5;
-      compressor.attack.value = .004;
-      compressor.release.value = .18;
+      compressor.threshold.value = -20;
+      compressor.knee.value = 24;
+      compressor.ratio.value = 3;
+      compressor.attack.value = .006;
+      compressor.release.value = .22;
       const master = ctx.createGain();
-      master.gain.value = .92;
-      input.connect(compressor);
+      master.gain.value = .38;
+      input.connect(toneFilter);
+      toneFilter.connect(compressor);
       compressor.connect(master);
       master.connect(ctx.destination);
 
       const reverb = ctx.createConvolver();
-      const length = Math.floor(ctx.sampleRate * 1.9);
+      const length = Math.floor(ctx.sampleRate * 1.15);
       const impulse = ctx.createBuffer(2,length,ctx.sampleRate);
       for(let ch=0;ch<2;ch++){
         const data = impulse.getChannelData(ch);
         for(let i=0;i<length;i++){
-          data[i] = (Math.random()*2-1) * Math.pow(1-i/length,2.7);
+          data[i] = (Math.random()*2-1) * Math.pow(1-i/length,3.2);
         }
       }
       reverb.buffer = impulse;
+      const reverbFilter = ctx.createBiquadFilter();
+      reverbFilter.type = "lowpass";
+      reverbFilter.frequency.value = 2800;
       const reverbGain = ctx.createGain();
-      reverbGain.gain.value = .24;
+      reverbGain.gain.value = .07;
       input.connect(reverb);
-      reverb.connect(reverbGain);
+      reverb.connect(reverbFilter);
+      reverbFilter.connect(reverbGain);
       reverbGain.connect(compressor);
-
-      const delay = ctx.createDelay(.5);
-      delay.delayTime.value = .19;
-      const delayFilter = ctx.createBiquadFilter();
-      delayFilter.type = "lowpass";
-      delayFilter.frequency.value = 3600;
-      const feedback = ctx.createGain();
-      feedback.gain.value = .18;
-      const delayGain = ctx.createGain();
-      delayGain.gain.value = .1;
-      input.connect(delay);
-      delay.connect(delayFilter);
-      delayFilter.connect(feedback);
-      feedback.connect(delay);
-      delayFilter.connect(delayGain);
-      delayGain.connect(compressor);
       audioBus = input;
+
+      noiseBuffer = ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+      const noiseData = noiseBuffer.getChannelData(0);
+      let last = 0;
+      for(let i=0;i<noiseData.length;i++){
+        const white = Math.random()*2-1;
+        last = last*.72 + white*.28;
+        noiseData[i] = last*1.7;
+      }
     }
     return audioCtx;
   }catch(e){ return null; }
 }
-function beep(freq,duration,type,volume){
-  const ctx = ensureAudio(); if(!ctx) return;
-  try{
-    const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = type || "sine"; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(volume || .05,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime + duration);
-    osc.connect(gain); gain.connect(audioBus);
-    osc.start(); osc.stop(ctx.currentTime + duration);
-  }catch(e){}
-}
-function pianoNote(freq,startTime,duration,volume,pan){
-  const ctx = audioCtx; if(!ctx || !audioBus) return;
-  const master = ctx.createGain();
-  const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.setValueAtTime(Math.min(6800,freq*7),startTime);
-  filter.frequency.exponentialRampToValueAtTime(Math.max(1100,freq*2.2),startTime + duration);
-  filter.Q.value = .45;
-  master.gain.setValueAtTime(0,startTime);
-  master.gain.linearRampToValueAtTime(volume,startTime + .005);
-  master.gain.exponentialRampToValueAtTime(volume*.34,startTime + .14);
-  master.gain.exponentialRampToValueAtTime(volume*.12,startTime + duration*.58);
-  master.gain.exponentialRampToValueAtTime(.0001,startTime + duration);
-  master.connect(filter);
+function connectPan(ctx,node,pan){
   if(ctx.createStereoPanner){
     const panner = ctx.createStereoPanner();
     panner.pan.value = pan || 0;
-    filter.connect(panner);
+    node.connect(panner);
     panner.connect(audioBus);
   }else{
-    filter.connect(audioBus);
+    node.connect(audioBus);
   }
-  [[1,"triangle",1,0],[2,"sine",.46,2],[3,"sine",.2,-3],[4.01,"sine",.075,4],[5.02,"sine",.028,-5]].forEach(([mult,type,level,detune])=>{
-    const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq*mult,startTime);
-    osc.detune.value = detune;
-    gain.gain.value = level;
-    osc.connect(gain); gain.connect(master);
-    osc.start(startTime); osc.stop(startTime + duration + .04);
-  });
-  const noiseLength = Math.max(1,Math.floor(ctx.sampleRate*.035));
-  const noiseBuffer = ctx.createBuffer(1,noiseLength,ctx.sampleRate);
-  const noiseData = noiseBuffer.getChannelData(0);
-  for(let i=0;i<noiseLength;i++) noiseData[i] = (Math.random()*2-1) * (1-i/noiseLength);
-  const noise = ctx.createBufferSource();
-  noise.buffer = noiseBuffer;
-  const noiseFilter = ctx.createBiquadFilter();
-  noiseFilter.type = "bandpass";
-  noiseFilter.frequency.value = Math.min(5200,Math.max(1400,freq*3));
-  noiseFilter.Q.value = .8;
-  const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(volume*.12,startTime);
-  noiseGain.gain.exponentialRampToValueAtTime(.0001,startTime + .045);
-  noise.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(audioBus);
-  noise.start(startTime);
 }
-function coinSparkle(freq,startTime,volume,pan){
+function softTone(freq,startTime,duration,volume,type,pan,slideTo){
   const ctx = audioCtx; if(!ctx || !audioBus) return;
-  const master = ctx.createGain();
-  master.gain.setValueAtTime(0,startTime);
-  master.gain.linearRampToValueAtTime(volume,startTime + .004);
-  master.gain.exponentialRampToValueAtTime(.0001,startTime + .34);
-  let destination = audioBus;
-  if(ctx.createStereoPanner){
-    const panner = ctx.createStereoPanner();
-    panner.pan.value = pan || 0;
-    panner.connect(audioBus);
-    destination = panner;
-  }
-  master.connect(destination);
-  [[1,.7],[2.76,.34],[5.4,.16],[8.9,.06]].forEach(([mult,level])=>{
-    const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq*mult,startTime);
-    gain.gain.value = level;
-    osc.connect(gain); gain.connect(master);
-    osc.start(startTime); osc.stop(startTime + .38);
-  });
+  const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq,startTime);
+  if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo,startTime + duration);
+  filter.type = "lowpass";
+  filter.frequency.value = Math.min(4200,Math.max(900,freq*4));
+  filter.Q.value = .3;
+  gain.gain.setValueAtTime(0,startTime);
+  gain.gain.linearRampToValueAtTime(volume,startTime + .008);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.0001,volume*.32),startTime + duration*.55);
+  gain.gain.exponentialRampToValueAtTime(.0001,startTime + duration);
+  osc.connect(filter); filter.connect(gain);
+  connectPan(ctx,gain,pan);
+  osc.start(startTime); osc.stop(startTime + duration + .03);
+}
+function noiseBurst(startTime,duration,volume,filterType,frequency,q,pan,sweepTo){
+  const ctx = audioCtx; if(!ctx || !audioBus || !noiseBuffer) return;
+  const source = ctx.createBufferSource();
+  source.buffer = noiseBuffer;
+  source.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = filterType || "lowpass";
+  filter.frequency.setValueAtTime(frequency,startTime);
+  if(sweepTo) filter.frequency.exponentialRampToValueAtTime(sweepTo,startTime + duration);
+  filter.Q.value = q || .6;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0,startTime);
+  gain.gain.linearRampToValueAtTime(volume,startTime + Math.min(.018,duration*.25));
+  gain.gain.exponentialRampToValueAtTime(.0001,startTime + duration);
+  source.connect(filter); filter.connect(gain);
+  connectPan(ctx,gain,pan);
+  source.start(startTime,Math.random()*.5);
+  source.stop(startTime + duration + .03);
+}
+function playButtonClick(up){
+  const ctx = ensureAudio(); if(!ctx) return;
+  const t = ctx.currentTime;
+  noiseBurst(t,.045,.055,"bandpass",up ? 1150 : 900,.8,0);
+  softTone(up ? 210 : 180,t,.07,.045,"sine",0,up ? 165 : 145);
+}
+function playSpinSound(){
+  const ctx = ensureAudio(); if(!ctx) return;
+  const t = ctx.currentTime;
+  noiseBurst(t,.05,.07,"bandpass",950,.8,0);
+  softTone(165,t,.11,.07,"sine",0,120);
+  noiseBurst(t + .025,.42,.035,"bandpass",650,1.1,0,1750);
+  softTone(392,t + .04,.22,.018,"triangle",-.08,587);
+  softTone(523,t + .1,.2,.014,"triangle",.08,784);
+}
+function playReelStop(col){
+  const ctx = ensureAudio(); if(!ctx) return;
+  const t = ctx.currentTime;
+  const pan = -.28 + col*.14;
+  noiseBurst(t,.075,.11,"lowpass",620,.55,pan);
+  noiseBurst(t,.035,.045,"bandpass",1250,.7,pan);
+  softTone(118 + col*7,t,.13,.11,"sine",pan,72 + col*4);
+  softTone(236 + col*10,t + .004,.055,.025,"triangle",pan,190 + col*8);
+}
+function coinNote(freq,startTime,volume,pan){
+  softTone(freq,startTime,.42,volume,"triangle",pan);
+  softTone(freq*2,startTime,.3,volume*.34,"sine",pan);
+  softTone(freq*2.98,startTime,.18,volume*.1,"sine",pan);
+  noiseBurst(startTime,.035,volume*.22,"bandpass",Math.min(3200,freq*3),.8,pan);
 }
 function playWinSound(ratio,freeAwarded){
   const ctx = ensureAudio(); if(!ctx) return;
   const tier = freeAwarded || ratio >= 50 ? 3 : ratio >= 20 ? 2 : ratio >= 5 ? 1 : 0;
-  const scale = [523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093];
-  const counts = [5,7,9,11];
-  const count = counts[tier];
-  const start = ctx.currentTime + .025;
-  const step = tier >= 2 ? .092 : .108;
-  pianoNote(130.81,start,1.35,.11,-.12);
-  pianoNote(196,start,1.25,.075,.12);
-  for(let i=0;i<count;i++){
-    const t = start + i*step;
-    const pan = -0.34 + (i/Math.max(1,count-1))*.68;
-    pianoNote(scale[i],t,1.05 + tier*.16,.13 + tier*.012,pan);
-    if(i >= 2) coinSparkle(scale[i]*2,t + .018,.026 + tier*.006,-pan*.75);
-  }
-  const chordTime = start + count*step + .035;
-  const chord = tier >= 2 ? [261.63,329.63,392,523.25,659.25] : [261.63,329.63,392,523.25];
-  chord.forEach((freq,i)=>pianoNote(freq,chordTime,1.65 + tier*.18,.085 + tier*.008,-.24 + i*.12));
-  coinSparkle(2093,chordTime + .02,.045,-.28);
-  coinSparkle(2637,chordTime + .09,.038,.28);
-  if(tier >= 2){
-    [1567.98,1760,2093,2637.02].forEach((freq,i)=>{
-      coinSparkle(freq,chordTime + .16 + i*.075,.032,i%2 ? .38 : -.38);
+  const start = ctx.currentTime + .03;
+  const melodies = [
+    [659.25,783.99,987.77],
+    [659.25,783.99,987.77,1318.51],
+    [587.33,739.99,880,1174.66,1479.98],
+    [587.33,739.99,880,1174.66,1479.98,1760]
+  ];
+  const notes = melodies[tier];
+  const step = tier >= 2 ? .13 : .15;
+  softTone(196,start,1.15,.045,"triangle",-.1);
+  softTone(294,start,1.05,.03,"sine",.1);
+  notes.forEach((freq,i)=>{
+    const pan = notes.length === 1 ? 0 : -.3 + i/(notes.length-1)*.6;
+    coinNote(freq,start + i*step,.052 + tier*.006,pan);
+    if(tier >= 2 && i >= 2) coinNote(freq/2,start + i*step + .025,.022,-pan*.6);
+  });
+  const end = start + notes.length*step + .08;
+  const chord = tier >= 2 ? [392,493.88,587.33,783.99] : [392,493.88,587.33];
+  chord.forEach((freq,i)=>softTone(freq,end,1.15 + tier*.15,.032 + tier*.004,"triangle",-.2 + i*.13));
+  if(tier >= 1){
+    [1174.66,1318.51,1567.98].slice(0,tier + 1).forEach((freq,i)=>{
+      coinNote(freq,end + .12 + i*.11,.026,i%2 ? .26 : -.26);
     });
+  }
+  if(tier === 3){
+    for(let i=0;i<7;i++){
+      noiseBurst(end + .05 + i*.075,.06,.018,"bandpass",2200 + (i%3)*350,.9,-.3 + i*.1);
+    }
   }
 }
 function clearHighlights(){
@@ -301,7 +306,7 @@ function animateReels(grid){
       strip.style.transition = "transform "+duration+"ms cubic-bezier(.12,.72,.18,1)";
       strip.style.transform = "translateY(-"+distance+"px)";
       setTimeout(()=>{
-        beep(180 + col*35,.07,"square",.025);
+        playReelStop(col);
         finished++;
         if(finished === 5) resolve();
       },duration + 30);
@@ -348,7 +353,7 @@ async function spin(){
   else { state.balance -= totalBet; state.wagered += totalBet; setMessage("回転中"); }
   state.spins++;
   saveState(); render();
-  beep(330,.12,"triangle",.04);
+  playSpinSound();
 
   const grid = makeGrid();
   const multiplier = isFree ? 2 : 1;
@@ -442,9 +447,9 @@ function historyHTML(){
 }
 
 $("spinBtn").addEventListener("click",spin);
-$("betDown").addEventListener("click",()=>{ if(state.betIndex>0){state.betIndex--;saveState();render();beep(240,.06,"sine",.03);} });
-$("betUp").addEventListener("click",()=>{ if(state.betIndex<BETS.length-1){state.betIndex++;saveState();render();beep(300,.06,"sine",.03);} });
-$("soundBtn").addEventListener("click",()=>{ state.sound=!state.sound;saveState();render(); if(state.sound)beep(660,.1,"sine",.04); });
+$("betDown").addEventListener("click",()=>{ if(state.betIndex>0){state.betIndex--;saveState();render();playButtonClick(false);} });
+$("betUp").addEventListener("click",()=>{ if(state.betIndex<BETS.length-1){state.betIndex++;saveState();render();playButtonClick(true);} });
+$("soundBtn").addEventListener("click",()=>{ state.sound=!state.sound;saveState();render(); if(state.sound)playButtonClick(true); });
 $("autoBtn").addEventListener("click",()=>{
   if(autoRemaining>0){ autoRemaining=0; render(); return; }
   autoRemaining = 10; render();
