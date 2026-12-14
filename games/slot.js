@@ -49,24 +49,29 @@ function makeGrid(){
 function evaluate(grid,totalBet,multiplier){
   const wins=[]; let total=0;
   for(let row=0;row<3;row++){
-    let symbol=null, count=0;
-    for(let col=0;col<5;col++){
-      const key=grid[row][col];
-      if(key==="scatter") break;
-      if(symbol===null){
-        if(key!=="wild") symbol=key;
-        count++;
-      }else if(key===symbol || key==="wild"){
-        count++;
-      }else break;
-    }
-    if(symbol===null && count>=2) symbol="wild";
-    if(symbol && count>=2){
-      const amount=SYMBOLS[symbol].pays[count-2]*totalBet*multiplier;
-      const cells=[];
-      for(let col=0;col<count;col++) cells.push([row,col]);
-      wins.push({row:row+1,symbol,count,amount,cells});
-      total+=amount;
+    let col=0;
+    while(col<5){
+      if(grid[row][col]==="scatter"){ col++; continue; }
+      let symbol=null, count=0, end=col;
+      while(end<5){
+        const key=grid[row][end];
+        if(key==="scatter") break;
+        if(symbol===null){
+          if(key!=="wild") symbol=key;
+          count++; end++;
+        }else if(key===symbol || key==="wild"){
+          count++; end++;
+        }else break;
+      }
+      if(symbol===null && count>=2) symbol="wild";
+      if(symbol && count>=2){
+        const amount=SYMBOLS[symbol].pays[count-2]*totalBet*multiplier;
+        const cells=[];
+        for(let c=col;c<end;c++) cells.push([row,c]);
+        wins.push({row:row+1,symbol,count,amount,cells});
+        total+=amount;
+        col=end;
+      }else col++;
     }
   }
   const scatterCells=[];
@@ -426,14 +431,14 @@ function closeModal(){ $("modalBg").classList.remove("show"); }
 function paytableHTML(){
   const rows=Object.entries(SYMBOLS).filter(([,s])=>s.pays).sort((a,b)=>b[1].pays[3]-a[1].pays[3]).map(([,s])=>
     "<tr><td><div class='pay-symbol'>"+s.svg+"<span>"+s.name+"</span></div></td><td>"+s.pays[0]+"倍</td><td>"+s.pays[1]+"倍</td><td>"+s.pays[2]+"倍</td><td>"+s.pays[3]+"倍</td></tr>").join("");
-  return "<p>横の列で、左から同じ図柄が2つ以上そろうと配当です。3つの横列それぞれで判定し、複数そろえば合計されます。ワイルドはボーナス以外の図柄の代わりになります。倍率は総ベットに対する倍率です。</p>"+
+  return "<p>横の列で、同じ図柄が隣同士2つ以上そろうと配当です。3つの横列それぞれで判定し、複数そろえば合計されます。ワイルドはボーナス以外の図柄の代わりになります。倍率は総ベットに対する倍率です。</p>"+
   "<table><thead><tr><th>図柄</th><th>2個</th><th>3個</th><th>4個</th><th>5個</th></tr></thead><tbody>"+rows+"</tbody></table>"+
   "<h3>ボーナス</h3><p>ボーナス図柄が画面内に3個以上出ると無料回転10回に入ります。あわせて総ベットの2倍、4個で10倍、5個以上で50倍を支払います。無料回転中の配当は2倍です。</p>";
 }
 function helpHTML(){
   return "<ul>"+
   "<li>ベットを選び、「回す」を押します。</li>"+
-  "<li>横の列で、左から同じ図柄が2つ以上そろうと配当です。3つの横列それぞれで判定します。</li>"+
+  "<li>横の列で、同じ図柄が隣同士2つ以上そろうと配当です。3つの横列それぞれで判定します。</li>"+
   "<li>ワイルドはボーナス以外の図柄の代わりになります。</li>"+
   "<li>ボーナス図柄3個以上で無料回転10回、配当2倍です。</li>"+
   "<li>自動は10回連続で回ります。もう一度押すと止まります。</li>"+
