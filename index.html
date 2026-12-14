@@ -32,20 +32,60 @@ header{display:flex;align-items:flex-end;gap:14px}
 .strip span{display:flex;align-items:center;justify-content:center;height:var(--dh);font-family:"Courier New",monospace;font-size:clamp(19px,5.4vw,54px);line-height:1;font-weight:900;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.45)}
 .comma{flex:0 0 .42em;display:flex;align-items:flex-end;justify-content:center;padding:0 0 7px;font-family:"Courier New",monospace;font-size:clamp(22px,5vw,34px);line-height:1;font-weight:1000;color:#fff8dc;text-shadow:0 0 8px rgba(243,217,139,.55)}
 .unit{font-size:15px;font-weight:900;color:var(--gold2)}
-.deposit-open{width:100%;min-height:58px;border:1px solid #8a6a24;background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03;font-size:22px;font-weight:1000;letter-spacing:.35em;text-indent:.35em;box-shadow:0 5px 0 #5d430d,inset 0 1px 0 #fff}
-.deposit-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.deposit-choice{min-height:104px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(216,180,90,.16),rgba(255,255,255,.03));color:var(--gold2);font-size:26px;font-weight:1000;letter-spacing:.18em;text-indent:.18em;box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
-.deposit-choice.selected{border-color:var(--gold2);background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03}
-.deposit-back{min-height:40px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--gold2);padding:8px 14px;font-size:13px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
-.code-input{width:100%;min-height:72px;border:1px solid var(--line);background:#050806;color:var(--cream);padding:10px;text-align:center;font-family:"Courier New",monospace;font-size:40px;font-weight:900;letter-spacing:.12em}
-.code-input::placeholder{color:rgba(255,246,216,.28)}
-.deposit-action{width:100%;min-height:54px;margin-top:12px;border:1px solid #8a6a24;background:linear-gradient(180deg,#ffeaa6,#d8b45a 52%,#9a741f);color:#2a1c03;font-size:18px;font-weight:1000;letter-spacing:.16em;text-indent:.16em;box-shadow:0 5px 0 #5d430d,inset 0 1px 0 #fff}
-.deposit-sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.deposit-sub button{min-height:46px;border:1px solid var(--line);background:linear-gradient(180deg,#1b2a20,#0b130e);color:var(--gold2);padding:8px 10px;font-size:14px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
-.deposit-msg{min-height:1.6em;margin:12px 0 0;color:var(--cream);font-size:14px;line-height:1.6;text-align:center}
-.pay-methods{display:grid;gap:12px;margin-top:14px}
-.pay-method{min-height:76px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));color:var(--cream);font-size:24px;font-weight:1000;letter-spacing:.08em;box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
-.pay-method.selected{border-color:var(--gold2);background:linear-gradient(180deg,rgba(216,180,90,.28),rgba(216,180,90,.08));color:var(--gold2)}
+
+.deposit-open{width:100%;min-height:60px;border:1px solid #a07c2c;background:linear-gradient(180deg,#ffedb0 0%,#e3bc5e 48%,#b98a2e 52%,#8f671c 100%);color:#2a1c03;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:24px;font-weight:900;letter-spacing:.42em;text-indent:.42em;box-shadow:0 5px 0 #5d430d,inset 0 1px 0 #fff8dc,inset 0 -1px 0 rgba(93,67,13,.55);text-shadow:0 1px 0 rgba(255,248,220,.7)}
+@media(hover:hover){.deposit-open:hover{filter:brightness(1.06)}}
+.modal.deposit-modal{width:min(620px,100%);max-height:92dvh;overflow-y:auto;padding:0;background:linear-gradient(180deg,#18251c 0%,#0d1711 34%,#070d09 100%);border:1px solid rgba(243,217,139,.55);box-shadow:0 30px 80px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,246,216,.14)}
+.deposit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 18px;border-bottom:1px solid rgba(216,180,90,.35);background:radial-gradient(ellipse 80% 120% at 18% 0%,rgba(216,180,90,.20),transparent 60%)}
+.deposit-kicker{margin:0 0 4px;font-size:11px;font-weight:900;letter-spacing:.34em;color:#c9a94e}
+.deposit-head h2{margin:0;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:34px;line-height:1.15;color:var(--gold2);letter-spacing:.18em}
+.deposit-head-sub{margin:6px 0 0;font-size:13px;line-height:1.6;color:#cfd6c8}
+.deposit-body{padding:20px 24px 24px}
+.deposit-lead{margin:0 0 16px;font-size:14px;line-height:1.8;color:#e8e4d2}
+.deposit-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.deposit-choice{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:168px;padding:20px 18px;text-align:left;border:1px solid rgba(216,180,90,.45);background:linear-gradient(180deg,rgba(255,246,216,.09),rgba(255,255,255,.02));color:var(--cream);box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+@media(hover:hover){.deposit-choice:hover{border-color:var(--gold2);background:linear-gradient(180deg,rgba(216,180,90,.20),rgba(255,255,255,.03))}}
+.deposit-choice .choice-icon{display:grid;place-items:center;width:52px;height:52px;border:1px solid rgba(243,217,139,.55);background:#07130c;color:var(--gold2)}
+.deposit-choice .choice-icon svg{width:34px;height:34px}
+.deposit-choice .choice-title{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:27px;font-weight:900;letter-spacing:.14em;color:var(--gold2)}
+.deposit-choice .choice-desc{font-size:13px;line-height:1.7;color:#cfd6c8}
+.deposit-choice .choice-arrow{margin-top:auto;font-size:12px;font-weight:900;letter-spacing:.2em;color:#c9a94e}
+.deposit-back{min-height:38px;border:1px solid rgba(216,180,90,.4);background:rgba(255,255,255,.04);color:var(--gold2);padding:7px 14px;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+@media(hover:hover){.deposit-back:hover{background:rgba(216,180,90,.14)}}
+.deposit-modal .deposit-view-title{margin:16px 0 6px;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:26px;line-height:1.35;color:var(--gold2);letter-spacing:.08em}
+.deposit-view-lead{margin:0 0 18px;font-size:13.5px;line-height:1.8;color:#cfd6c8}
+.code-label{display:block;margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.22em;color:#c9a94e}
+.code-input{width:100%;min-height:78px;border:1px solid rgba(243,217,139,.55);background:linear-gradient(180deg,#030504,#0a0f0c);color:#fff8dc;padding:10px;text-align:center;font-family:"Courier New",monospace;font-size:42px;font-weight:900;letter-spacing:.14em;box-shadow:inset 0 8px 18px rgba(0,0,0,.85),inset 0 -1px 0 rgba(243,217,139,.18);outline:none}
+.code-input:focus{border-color:var(--gold2);box-shadow:inset 0 8px 18px rgba(0,0,0,.85),0 0 0 1px rgba(243,217,139,.35)}
+.code-input::placeholder{color:rgba(255,246,216,.24)}
+.deposit-action{width:100%;min-height:56px;margin-top:14px;border:1px solid #a07c2c;background:linear-gradient(180deg,#ffedb0,#e3bc5e 48%,#b98a2e 52%,#8f671c);color:#2a1c03;font-size:18px;font-weight:1000;letter-spacing:.18em;text-indent:.18em;box-shadow:0 5px 0 #5d430d,inset 0 1px 0 #fff8dc}
+@media(hover:hover){.deposit-action:hover{filter:brightness(1.06)}}
+.deposit-msg{min-height:1.7em;margin:14px 0 0;padding:10px 12px;font-size:14px;line-height:1.65;text-align:center;color:#e8e4d2;border:1px solid transparent}
+.deposit-msg:empty{padding:0;border-color:transparent}
+.deposit-msg.ok{color:#bff0c8;border-color:rgba(74,222,128,.4);background:rgba(22,101,64,.22)}
+.deposit-msg.err{color:#ffc4bd;border-color:rgba(248,113,113,.4);background:rgba(127,29,29,.22)}
+.deposit-note{margin:12px 0 0;font-size:12px;line-height:1.7;color:#9aa79b;text-align:center}
+.pay-methods{display:grid;gap:12px}
+.pay-method{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:14px 16px;text-align:left;border:1px solid rgba(216,180,90,.35);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:var(--cream);box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.13)}
+.pay-logo{display:grid;place-items:center;flex:none;width:58px;height:58px;font-weight:1000;letter-spacing:.02em}
+.pay-logo-paypay{background:#ff0033;color:#fff;font-size:15px;font-style:italic}
+.pay-logo-paypal{background:linear-gradient(135deg,#003087,#009cde);color:#fff;font-size:24px;font-style:italic}
+.pay-logo-itc{background:linear-gradient(180deg,#2a2110,#120d04);border:1px solid #d8b45a;color:#f3d98b;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:19px;letter-spacing:.08em}
+.pay-method .pay-name{display:block;font-size:21px;font-weight:1000;letter-spacing:.04em;color:#fff6d8}
+.pay-method .pay-desc{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:#b9c4b6}
+.pay-check{margin-left:auto;flex:none;width:26px;height:26px;border:1px solid rgba(243,217,139,.55);display:grid;place-items:center;color:transparent;font-size:16px;font-weight:1000;background:rgba(0,0,0,.35)}
+.pay-method.selected{border-color:var(--gold2);background:linear-gradient(180deg,rgba(216,180,90,.24),rgba(216,180,90,.07));box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 0 0 1px rgba(243,217,139,.35)}
+.pay-method.selected .pay-check{background:var(--gold);color:#2a1c03;border-color:var(--gold2)}
+@media(hover:hover){.pay-method:hover{border-color:rgba(243,217,139,.8)}}
+.amount-label{margin:22px 0 10px;font-size:12px;font-weight:900;letter-spacing:.22em;color:#c9a94e}
+.amount-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.amount-btn{min-height:56px;border:1px solid rgba(216,180,90,.4);background:linear-gradient(180deg,#1b2a20,#0b130e);color:var(--cream);font-family:"Courier New",monospace;font-size:18px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+.amount-btn small{display:block;font-family:inherit;font-size:10px;letter-spacing:.18em;color:#c9a94e}
+.amount-btn.selected{border-color:var(--gold2);background:linear-gradient(180deg,#ffedb0,#d8b45a 55%,#9a741f);color:#2a1c03}
+.amount-btn.selected small{color:#6d5216}
+@media(hover:hover){.amount-btn:hover{border-color:rgba(243,217,139,.85)}}
+.pay-summary{margin:16px 0 0;padding:12px 14px;border:1px solid rgba(216,180,90,.3);background:rgba(0,0,0,.32);font-size:13.5px;line-height:1.7;color:#e8e4d2;text-align:center}
+.pay-summary b{color:var(--gold2)}
 .about{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:13px 16px}
 .about h2{margin:0 0 5px;font-size:14px;color:var(--gold2);letter-spacing:.16em}
 .about p{margin:0;color:var(--cream);font-size:14px;line-height:1.75}
@@ -89,6 +129,19 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
   .game-icon{width:64px;height:56px}.game-icon svg{width:58px;height:46px}
   .game-card h2,.game-card h3{font-size:17px}.game-card p{font-size:13px;line-height:1.55}
   .start,.tag{grid-column:2;justify-self:start;min-width:104px;padding:8px 16px}
+  .modal-bg{padding:10px}
+  .deposit-head{padding:18px 16px 14px}
+  .deposit-head h2{font-size:29px}
+  .deposit-body{padding:16px 16px 20px}
+  .deposit-choices{grid-template-columns:1fr;gap:10px}
+  .deposit-choice{min-height:0;padding:16px}
+  .deposit-choice .choice-title{font-size:24px}
+  .deposit-modal .deposit-view-title{font-size:22px}
+  .code-input{min-height:66px;font-size:34px}
+  .pay-method{min-height:72px;gap:12px;padding:12px}
+  .pay-logo{width:50px;height:50px}
+  .pay-method .pay-name{font-size:19px}
+  .amount-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -164,40 +217,84 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
 </div>
 
 <div class="modal-bg" id="depositModalBg" role="dialog" aria-modal="true" aria-labelledby="depositTitle">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="depositTitle">入金</h2>
+  <div class="modal deposit-modal">
+    <div class="deposit-head">
+      <div>
+        <p class="deposit-kicker">SUPERCASINO</p>
+        <h2 id="depositTitle">入金</h2>
+        <p class="deposit-head-sub">チップを追加する方法を選んでください。</p>
+      </div>
       <button class="close" id="depositClose" type="button" aria-label="閉じる">×</button>
     </div>
 
-    <div id="depositHome">
-      <div class="deposit-choices">
-        <button class="deposit-choice" id="chooseCode" type="button">コード</button>
-        <button class="deposit-choice" id="choosePay" type="button">入金</button>
+    <div class="deposit-body">
+      <div id="depositHome">
+        <p class="deposit-lead">シリアルコードをお持ちの方は「コード」から、チップを購入する方は「入金」からお進みください。</p>
+        <div class="deposit-choices">
+          <button class="deposit-choice" id="chooseCode" type="button">
+            <span class="choice-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 16h36v8a6 6 0 0 0 0 12v8H6v-8a6 6 0 0 0 0-12z" fill="rgba(216,180,90,.14)"/><path d="M30 16v4M30 24v4M30 32v4" stroke-dasharray="2 3"/></svg>
+            </span>
+            <span class="choice-title">コード</span>
+            <span class="choice-desc">シリアルコードを入力して、チップや特典を受け取ります。</span>
+            <span class="choice-arrow">入力する →</span>
+          </button>
+          <button class="deposit-choice" id="choosePay" type="button">
+            <span class="choice-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="11" width="38" height="26" fill="rgba(216,180,90,.14)"/><path d="M5 19h38M10 30h10"/></svg>
+            </span>
+            <span class="choice-title">入金</span>
+            <span class="choice-desc">入金方法と金額を選んで、チップを追加します。</span>
+            <span class="choice-arrow">方法を選ぶ →</span>
+          </button>
+        </div>
       </div>
-    </div>
 
-    <div id="depositCode" hidden>
-      <button class="deposit-back" type="button" data-deposit-back>戻る</button>
-      <h3>コード</h3>
-      <input class="code-input" id="balanceCode" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000-000" aria-label="6桁コード">
-      <button class="deposit-action" id="importBalance" type="button">残高に追加</button>
-      <div class="deposit-sub">
-        <button id="exportBalance" type="button">自分の残高をコードにする</button>
-        <button id="copyBalance" type="button">コピー</button>
+      <div id="depositCode" hidden>
+        <button class="deposit-back" type="button" data-deposit-back>← 戻る</button>
+        <h3 class="deposit-view-title">シリアルコードを入力してください</h3>
+        <p class="deposit-view-lead">お持ちの6桁コードを入力すると、チップが残高に追加されます。コードは1回だけ使えます。</p>
+        <label class="code-label" for="balanceCode">シリアルコード</label>
+        <input class="code-input" id="balanceCode" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000-000" aria-label="シリアルコード">
+        <button class="deposit-action" id="importBalance" type="button">コードを使う</button>
+        <p class="deposit-msg" id="codeMsg" aria-live="polite"></p>
+        <p class="deposit-note">入力したコードが正しくない場合、残高は変わりません。</p>
       </div>
-      <p class="deposit-msg" id="codeMsg" aria-live="polite"></p>
-    </div>
 
-    <div id="depositPay" hidden>
-      <button class="deposit-back" type="button" data-deposit-back>戻る</button>
-      <h3>入金方法</h3>
-      <div class="pay-methods">
-        <button class="pay-method" type="button" data-pay="PayPay">PayPay</button>
-        <button class="pay-method" type="button" data-pay="PayPal">PayPal</button>
-        <button class="pay-method" type="button" data-pay="Itc">Itc</button>
+      <div id="depositPay" hidden>
+        <button class="deposit-back" type="button" data-deposit-back>← 戻る</button>
+        <h3 class="deposit-view-title">入金方法を選択してください</h3>
+        <p class="deposit-view-lead">お支払いに使う方法と、追加するチップの金額を選んでください。</p>
+        <div class="pay-methods" role="radiogroup" aria-label="入金方法">
+          <button class="pay-method" type="button" data-pay="PayPay" role="radio" aria-checked="false">
+            <span class="pay-logo pay-logo-paypay">PayPay</span>
+            <span><span class="pay-name">PayPay</span><span class="pay-desc">PayPay残高からお支払い</span></span>
+            <span class="pay-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="pay-method" type="button" data-pay="PayPal" role="radio" aria-checked="false">
+            <span class="pay-logo pay-logo-paypal">P</span>
+            <span><span class="pay-name">PayPal</span><span class="pay-desc">PayPalアカウントでお支払い</span></span>
+            <span class="pay-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="pay-method" type="button" data-pay="Itc" role="radio" aria-checked="false">
+            <span class="pay-logo pay-logo-itc">Itc</span>
+            <span><span class="pay-name">Itc</span><span class="pay-desc">Itcでお支払い</span></span>
+            <span class="pay-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <p class="amount-label">入金額を選択してください</p>
+        <div class="amount-grid" role="radiogroup" aria-label="入金額">
+          <button class="amount-btn" type="button" data-amount="1000" role="radio" aria-checked="false">1,000<small>チップ</small></button>
+          <button class="amount-btn" type="button" data-amount="5000" role="radio" aria-checked="false">5,000<small>チップ</small></button>
+          <button class="amount-btn" type="button" data-amount="10000" role="radio" aria-checked="false">10,000<small>チップ</small></button>
+          <button class="amount-btn" type="button" data-amount="50000" role="radio" aria-checked="false">50,000<small>チップ</small></button>
+        </div>
+
+        <p class="pay-summary" id="paySummary">入金方法と金額を選んでください。</p>
+        <button class="deposit-action" id="payConfirm" type="button">入金する</button>
+        <p class="deposit-msg" id="payMsg" aria-live="polite"></p>
       </div>
-      <p class="deposit-msg" id="payMsg" aria-live="polite"></p>
     </div>
   </div>
 </div>
@@ -243,17 +340,12 @@ function renderBalance(){
     strip.style.transform = "translateY(" + (-Number(ch) * dh) + "px)";
   });
 }
-function encodeBalanceCode(amount){
-  const n = (amount * 7919 + 12345) % 1000000;
-  const text = String(n).padStart(6, "0");
-  return text.slice(0, 3) + "-" + text.slice(3);
-}
-function decodeBalanceCode(code){
-  const digits = String(code || "").replace(/\D/g, "");
-  if(digits.length !== 6) return null;
-  const n = Number(digits);
-  return ((n - 12345 + 1000000) * 17679) % 1000000;
-}
+const SERIAL_CODES = {
+  "777777": 77777,
+  "123456": 10000,
+  "555555": 50000,
+  "999999": 999999
+};
 function formatCodeInput(value){
   const digits = String(value || "").replace(/\D/g, "").slice(0, 6);
   return digits.length > 3 ? digits.slice(0, 3) + "-" + digits.slice(3) : digits;
@@ -272,41 +364,44 @@ function saveBalance(balance){
 function addBalance(amount){
   saveBalance(loadBalance() + amount);
 }
+function loadUsedSerials(){
+  try{
+    const used = JSON.parse(localStorage.getItem("supercasino-used-serials") || "[]");
+    return Array.isArray(used) ? used : [];
+  }catch(e){ return []; }
+}
+function setMsg(el, text, kind){
+  el.textContent = text;
+  el.className = "deposit-msg" + (kind ? " " + kind : "");
+}
 const balanceCode = document.getElementById("balanceCode");
 const codeMsg = document.getElementById("codeMsg");
 balanceCode.addEventListener("input", function(){
   balanceCode.value = formatCodeInput(balanceCode.value);
-});
-document.getElementById("exportBalance").addEventListener("click", function(){
-  const balance = loadBalance();
-  if(balance > 999999){
-    codeMsg.textContent = "残高が999,999を超えているため、6桁コードにできません。";
-    return;
-  }
-  balanceCode.value = encodeBalanceCode(balance);
-  saveBalance(0);
-  codeMsg.textContent = "コードを発行しました。元の残高は0になりました。";
-  balanceCode.select();
-});
-document.getElementById("copyBalance").addEventListener("click", function(){
-  if(balanceCode.value.replace(/\D/g, "").length !== 6){
-    codeMsg.textContent = "先にコードを発行してください。";
-    return;
-  }
-  balanceCode.select();
-  if(navigator.clipboard) navigator.clipboard.writeText(balanceCode.value);
-  else document.execCommand("copy");
-  codeMsg.textContent = "コピーしました。";
+  setMsg(codeMsg, "", "");
 });
 document.getElementById("importBalance").addEventListener("click", function(){
-  const amount = decodeBalanceCode(balanceCode.value);
-  if(amount === null){
-    codeMsg.textContent = "6桁のコードを入力してください。";
+  const digits = balanceCode.value.replace(/\D/g, "");
+  if(digits.length !== 6){
+    setMsg(codeMsg, "6桁のシリアルコードを入力してください。", "err");
+    balanceCode.focus();
     return;
   }
+  if(!Object.prototype.hasOwnProperty.call(SERIAL_CODES, digits)){
+    setMsg(codeMsg, "このコードは使えません。入力内容を確認してください。", "err");
+    return;
+  }
+  const used = loadUsedSerials();
+  if(used.indexOf(digits) !== -1){
+    setMsg(codeMsg, "このコードはすでに使用されています。", "err");
+    return;
+  }
+  const amount = SERIAL_CODES[digits];
+  used.push(digits);
+  try{ localStorage.setItem("supercasino-used-serials", JSON.stringify(used)); }catch(e){}
   addBalance(amount);
   balanceCode.value = "";
-  codeMsg.textContent = amount.toLocaleString("ja-JP") + "チップを残高に追加しました。";
+  setMsg(codeMsg, amount.toLocaleString("ja-JP") + "チップを残高に追加しました。", "ok");
 });
 const depositModalBg = document.getElementById("depositModalBg");
 const depositHome = document.getElementById("depositHome");
@@ -327,18 +422,66 @@ document.getElementById("depositClose").addEventListener("click", function(){
 depositModalBg.addEventListener("click", function(event){
   if(event.target === depositModalBg) depositModalBg.classList.remove("open");
 });
-document.getElementById("chooseCode").addEventListener("click", function(){ showDepositView("code"); });
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape") depositModalBg.classList.remove("open");
+});
+document.getElementById("chooseCode").addEventListener("click", function(){
+  showDepositView("code");
+  balanceCode.focus();
+});
 document.getElementById("choosePay").addEventListener("click", function(){ showDepositView("pay"); });
 document.querySelectorAll("[data-deposit-back]").forEach(function(btn){
   btn.addEventListener("click", function(){ showDepositView("home"); });
 });
+let selectedPay = "";
+let selectedAmount = 0;
+const payMsg = document.getElementById("payMsg");
+const paySummary = document.getElementById("paySummary");
+function renderPaySummary(){
+  if(selectedPay && selectedAmount){
+    paySummary.innerHTML = "<b>" + selectedPay + "</b> で <b>" + selectedAmount.toLocaleString("ja-JP") + "チップ</b> を追加します。";
+  }else if(selectedPay){
+    paySummary.innerHTML = "<b>" + selectedPay + "</b> を選択中です。入金額を選んでください。";
+  }else if(selectedAmount){
+    paySummary.innerHTML = "<b>" + selectedAmount.toLocaleString("ja-JP") + "チップ</b> を選択中です。入金方法を選んでください。";
+  }else{
+    paySummary.textContent = "入金方法と金額を選んでください。";
+  }
+}
 document.querySelectorAll("[data-pay]").forEach(function(btn){
   btn.addEventListener("click", function(){
+    selectedPay = btn.dataset.pay;
     document.querySelectorAll("[data-pay]").forEach(function(other){
-      other.classList.toggle("selected", other === btn);
+      const on = other === btn;
+      other.classList.toggle("selected", on);
+      other.setAttribute("aria-checked", on ? "true" : "false");
     });
-    document.getElementById("payMsg").textContent = btn.dataset.pay + "は準備中です。";
+    setMsg(payMsg, "", "");
+    renderPaySummary();
   });
+});
+document.querySelectorAll("[data-amount]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    selectedAmount = Number(btn.dataset.amount);
+    document.querySelectorAll("[data-amount]").forEach(function(other){
+      const on = other === btn;
+      other.classList.toggle("selected", on);
+      other.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    setMsg(payMsg, "", "");
+    renderPaySummary();
+  });
+});
+document.getElementById("payConfirm").addEventListener("click", function(){
+  if(!selectedPay){
+    setMsg(payMsg, "入金方法を選択してください。", "err");
+    return;
+  }
+  if(!selectedAmount){
+    setMsg(payMsg, "入金額を選択してください。", "err");
+    return;
+  }
+  setMsg(payMsg, "決済は準備中です。", "err");
 });
 renderBalance();
 window.addEventListener("pageshow", renderBalance);
