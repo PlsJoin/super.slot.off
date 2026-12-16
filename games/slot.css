@@ -115,7 +115,7 @@ main{width:100%;min-width:0;min-height:0;display:grid;place-items:stretch center
 .meter span{display:block;font-size:14px;font-weight:900;color:var(--gold2)}
 .meter strong{
   display:block;white-space:nowrap;overflow:hidden;text-overflow:clip;
-  font-family:Arial,sans-serif;font-size:clamp(20px,4.5vw,32px);line-height:1.15;
+  font-family:"MS PGothic","Hiragino Kaku Gothic ProN",sans-serif;font-size:clamp(20px,4.5vw,32px);line-height:1.15;
   color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 8px rgba(243,217,139,.35);
 }
 .meter.win strong{color:var(--gold2)}
