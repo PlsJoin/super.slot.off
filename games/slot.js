@@ -1,14 +1,14 @@
 "use strict";
 const BETS = [20,40,60,100,200,400,600,1000,2000,5000];
 const SYMBOLS = {
-  lemon:{name:"レモン",weight:20,pays:[0,0.6,1.8,6],svg:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="57" rx="33" ry="24" fill="#d9a41f" stroke="#6e4f0e" stroke-width="4" transform="rotate(-22 50 57)"/><ellipse cx="50" cy="57" rx="24" ry="16" fill="none" stroke="#8a5f10" stroke-width="2.5" transform="rotate(-22 50 57)"/><path d="M34 44l32 26M66 44L34 70" stroke="#8a5f10" stroke-width="2.5"/><path d="M63 30c6-10 17-14 25-13-1 8-7 17-19 19z" fill="#0f3d27"/></svg>'},
-  cherry:{name:"チェリー",weight:18,pays:[0,0.6,1.8,6],svg:'<svg viewBox="0 0 100 100"><path d="M36 60C44 38 60 24 80 17M63 68c1-19 7-36 17-51" fill="none" stroke="#33250f" stroke-width="4" stroke-linecap="round"/><path d="M68 15c9-8 21-9 26-7-3 8-12 16-24 15z" fill="#0f3d27"/><circle cx="34" cy="71" r="19" fill="#9c1710" stroke="#4a0b06" stroke-width="4"/><circle cx="66" cy="75" r="18" fill="#b51f16" stroke="#4a0b06" stroke-width="4"/><circle cx="27" cy="63" r="4" fill="#ffd9b0" opacity=".95"/><circle cx="59" cy="67" r="3.5" fill="#ffd9b0" opacity=".95"/></svg>'},
-  star:{name:"スター",weight:14,pays:[0,1.1,3.5,11],svg:'<svg viewBox="0 0 100 100"><path d="M50 8l12 27 29 3-22 19 7 29-26-16-26 16 7-29L9 38l29-3z" fill="#c08a12" stroke="#5e4208" stroke-width="4" stroke-linejoin="round"/><path d="M50 22l7 15 16 2-12 11 4 16-15-9-15 9 4-16-12-11 16-2z" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-linejoin="round"/></svg>'},
-  bell:{name:"ベル",weight:11,pays:[0,1.5,4.5,15],svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="17" r="6" fill="none" stroke="#5e4208" stroke-width="4"/><path d="M50 25c16 0 27 12 27 31l6 17H17l6-17c0-19 11-31 27-31z" fill="#c08a12" stroke="#5e4208" stroke-width="4"/><path d="M50 25c16 0 27 12 27 31l6 17H50z" fill="#8a5f10"/><path d="M24 64h52" stroke="#5e4208" stroke-width="4"/><circle cx="50" cy="84" r="7" fill="#5e4208"/></svg>'},
-  bar:{name:"BAR",weight:12,pays:[0,1.1,3.5,11],svg:'<svg viewBox="0 0 100 100"><rect x="7" y="27" width="86" height="46" fill="#100e0a" stroke="#8a5f10" stroke-width="4"/><rect x="13" y="33" width="74" height="34" fill="none" stroke="#8a5f10" stroke-width="2"/><text x="52" y="61" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#ffe9a8" letter-spacing="5">BAR</text></svg>'},
-  diamond:{name:"ダイヤ",weight:8,pays:[0,3,11,37.5],svg:'<svg viewBox="0 0 100 100"><path d="M27 18h46l16 24-39 46L11 42z" fill="#5ea3ad" stroke="#1f565e" stroke-width="4" stroke-linejoin="round"/><path d="M27 18l14 24 9-24 9 24 14-24M11 42h78M41 42l9 46 9-46" fill="none" stroke="#eafcff" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 42l9-24h14l16 24z" fill="#357d89"/></svg>'},
-  seven:{name:"7",weight:4,pays:[0,9,37.5,180],svg:'<svg viewBox="0 0 100 100"><text x="53" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="86" font-weight="700" fill="#241605">7</text><text x="50" y="81" text-anchor="middle" font-family="Georgia,serif" font-size="86" font-weight="700" fill="#9c1710" stroke="#8a5f10" stroke-width="2">7</text></svg>'},
-  wild:{name:"ワイルド",weight:3,pays:[0,22.5,110,450],svg:'<svg viewBox="0 0 100 100"><path d="M50 6l38 44-38 44L12 50z" fill="#0f3d27" stroke="#8a5f10" stroke-width="4" stroke-linejoin="round"/><path d="M50 16l29 34-29 34-29-34z" fill="none" stroke="#8a5f10" stroke-width="2" stroke-linejoin="round"/><text x="51" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#ffe9a8" letter-spacing="2">WILD</text></svg>'},
+  lemon:{name:"レモン",weight:32,pays:[0,1.05,1.6,4],svg:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="57" rx="33" ry="24" fill="#d9a41f" stroke="#6e4f0e" stroke-width="4" transform="rotate(-22 50 57)"/><ellipse cx="50" cy="57" rx="24" ry="16" fill="none" stroke="#8a5f10" stroke-width="2.5" transform="rotate(-22 50 57)"/><path d="M34 44l32 26M66 44L34 70" stroke="#8a5f10" stroke-width="2.5"/><path d="M63 30c6-10 17-14 25-13-1 8-7 17-19 19z" fill="#0f3d27"/></svg>'},
+  cherry:{name:"チェリー",weight:30,pays:[0,1.05,1.6,4],svg:'<svg viewBox="0 0 100 100"><path d="M36 60C44 38 60 24 80 17M63 68c1-19 7-36 17-51" fill="none" stroke="#33250f" stroke-width="4" stroke-linecap="round"/><path d="M68 15c9-8 21-9 26-7-3 8-12 16-24 15z" fill="#0f3d27"/><circle cx="34" cy="71" r="19" fill="#9c1710" stroke="#4a0b06" stroke-width="4"/><circle cx="66" cy="75" r="18" fill="#b51f16" stroke="#4a0b06" stroke-width="4"/><circle cx="27" cy="63" r="4" fill="#ffd9b0" opacity=".95"/><circle cx="59" cy="67" r="3.5" fill="#ffd9b0" opacity=".95"/></svg>'},
+  star:{name:"スター",weight:11,pays:[0,1.2,2.4,8],svg:'<svg viewBox="0 0 100 100"><path d="M50 8l12 27 29 3-22 19 7 29-26-16-26 16 7-29L9 38l29-3z" fill="#c08a12" stroke="#5e4208" stroke-width="4" stroke-linejoin="round"/><path d="M50 22l7 15 16 2-12 11 4 16-15-9-15 9 4-16-12-11 16-2z" fill="none" stroke="#ffe9a8" stroke-width="2.5" stroke-linejoin="round"/></svg>'},
+  bell:{name:"ベル",weight:7,pays:[0,1.5,3.6,14],svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="17" r="6" fill="none" stroke="#5e4208" stroke-width="4"/><path d="M50 25c16 0 27 12 27 31l6 17H17l6-17c0-19 11-31 27-31z" fill="#c08a12" stroke="#5e4208" stroke-width="4"/><path d="M50 25c16 0 27 12 27 31l6 17H50z" fill="#8a5f10"/><path d="M24 64h52" stroke="#5e4208" stroke-width="4"/><circle cx="50" cy="84" r="7" fill="#5e4208"/></svg>'},
+  bar:{name:"BAR",weight:9,pays:[0,1.2,2.4,8],svg:'<svg viewBox="0 0 100 100"><rect x="7" y="27" width="86" height="46" fill="#100e0a" stroke="#8a5f10" stroke-width="4"/><rect x="13" y="33" width="74" height="34" fill="none" stroke="#8a5f10" stroke-width="2"/><text x="52" y="61" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="700" fill="#ffe9a8" letter-spacing="5">BAR</text></svg>'},
+  diamond:{name:"ダイヤ",weight:4,pays:[0,2.5,8,37.5],svg:'<svg viewBox="0 0 100 100"><path d="M27 18h46l16 24-39 46L11 42z" fill="#5ea3ad" stroke="#1f565e" stroke-width="4" stroke-linejoin="round"/><path d="M27 18l14 24 9-24 9 24 14-24M11 42h78M41 42l9 46 9-46" fill="none" stroke="#eafcff" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 42l9-24h14l16 24z" fill="#357d89"/></svg>'},
+  seven:{name:"7",weight:2,pays:[0,7,30,180],svg:'<svg viewBox="0 0 100 100"><text x="53" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="86" font-weight="700" fill="#241605">7</text><text x="50" y="81" text-anchor="middle" font-family="Georgia,serif" font-size="86" font-weight="700" fill="#9c1710" stroke="#8a5f10" stroke-width="2">7</text></svg>'},
+  wild:{name:"ワイルド",weight:3,pays:[0,15,70,450],svg:'<svg viewBox="0 0 100 100"><path d="M50 6l38 44-38 44L12 50z" fill="#0f3d27" stroke="#8a5f10" stroke-width="4" stroke-linejoin="round"/><path d="M50 16l29 34-29 34-29-34z" fill="none" stroke="#8a5f10" stroke-width="2" stroke-linejoin="round"/><text x="51" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#ffe9a8" letter-spacing="2">WILD</text></svg>'},
   scatter:{name:"ボーナス",weight:2,pays:null,svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="#4a0b06" stroke="#8a5f10" stroke-width="4"/><circle cx="50" cy="50" r="33" fill="none" stroke="#8a5f10" stroke-width="2"/><circle cx="50" cy="50" r="27" fill="none" stroke="#ffe9a8" stroke-width="1.5" stroke-dasharray="3 4" opacity=".9"/><text x="51" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#ffe9a8" letter-spacing="2">BONUS</text></svg>'}
 };
 const BAG = [];
@@ -49,9 +49,7 @@ function makeGrid(){
 const PAY_LINES = [
   [[0,0],[0,1],[0,2],[0,3],[0,4]],
   [[1,0],[1,1],[1,2],[1,3],[1,4]],
-  [[2,0],[2,1],[2,2],[2,3],[2,4]],
-  [[0,0],[1,1],[2,2],[1,3],[0,4]],
-  [[2,0],[1,1],[0,2],[1,3],[2,4]]
+  [[2,0],[2,1],[2,2],[2,3],[2,4]]
 ];
 const SUPER_CHANCE = 1/260;
 function evaluate(grid,totalBet,multiplier){
@@ -97,7 +95,7 @@ function makeSuperGrid(){
     for(const row of [0,2]) for(let col=0;col<5;col++) if(grid[row][col]==="scatter") grid[row][col]="lemon";
     if(evaluate(grid,1,1).total===43.5) return grid;
   }
-  return [["bar","cherry","cherry","star","bar"],["diamond","diamond","diamond","diamond","diamond"],["lemon","diamond","wild","diamond","cherry"]];
+  return [["bell","bell","bell","bell","lemon"],["diamond","diamond","diamond","diamond","diamond"],["star","star","star","star","lemon"]];
 }
 function cellHTML(key){
   const s = SYMBOLS[key];
@@ -133,10 +131,12 @@ function render(){
 }
 function setMessage(text){ $("message").textContent = text; }
 let audioBus = null;
+let audioUnlocked = false;
 let noiseBuffer = null;
 function ensureAudio(){
   if(!state.sound) return null;
   try{
+    try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){}
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if(audioCtx.state === "suspended") audioCtx.resume();
     if(!audioBus){
@@ -154,7 +154,7 @@ function ensureAudio(){
       compressor.attack.value = .006;
       compressor.release.value = .22;
       const master = ctx.createGain();
-      master.gain.value = .38;
+      master.gain.value = .8;
       input.connect(toneFilter);
       toneFilter.connect(compressor);
       compressor.connect(master);
@@ -192,6 +192,21 @@ function ensureAudio(){
     }
     return audioCtx;
   }catch(e){ return null; }
+}
+function unlockAudio(){
+  if(!state.sound) return;
+  const ctx = ensureAudio();
+  if(!ctx) return;
+  if(ctx.state === "suspended") ctx.resume();
+  if(!audioUnlocked){
+    audioUnlocked = true;
+    try{
+      const source = ctx.createBufferSource();
+      source.buffer = ctx.createBuffer(1,1,ctx.sampleRate);
+      source.connect(ctx.destination);
+      source.start(0);
+    }catch(e){}
+  }
 }
 function connectPan(ctx,node,pan){
   if(ctx.createStereoPanner){
@@ -437,6 +452,7 @@ function countUpWin(amount,balanceBefore){
 }
 async function spin(){
   if(spinning) return;
+  unlockAudio();
   const isFree = state.freeSpins > 0;
   const totalBet = bet();
   if(!isFree && state.balance < totalBet){
@@ -528,7 +544,7 @@ function closeModal(){ $("modalBg").classList.remove("show"); }
 function paytableHTML(){
   const rows=Object.entries(SYMBOLS).filter(([,s])=>s.pays).sort((a,b)=>b[1].pays[3]-a[1].pays[3]).map(([,s])=>
     "<tr><td><div class='pay-symbol'>"+s.svg+"<span>"+s.name+"</span></div></td><td>"+s.pays[1]+"倍</td><td>"+s.pays[2]+"倍</td><td>"+s.pays[3]+"倍</td></tr>").join("");
-  return "<p>横3列と斜め2列に同じ図柄が3つ以上並ぶと配当。ワイルドはボーナス以外の代わり。</p>"+
+  return "<p>横3列に同じ図柄が3つ以上並ぶと配当。斜めは配当になりません。ワイルドはボーナス以外の代わり。</p>"+
   "<table><thead><tr><th>図柄</th><th>3個</th><th>4個</th><th>5個</th></tr></thead><tbody>"+rows+"</tbody></table>"+
   "<h3>ボーナス</h3><p>ボーナス図柄が画面内に3個以上出ると無料回転10回に入ります。あわせて総ベットの2倍、4個で10倍、5個以上で50倍を支払います。無料回転中の配当は2倍です。</p>"+
   "<h3>超当たり</h3><p>通常回転では低確率で最後のリールが長く回り、ダイヤ5個の超当たり（総ベットの43.5倍）になります。</p>";
@@ -536,7 +552,7 @@ function paytableHTML(){
 function helpHTML(){
   return "<ul>"+
   "<li>ベットを選び、「回す」を押します。</li>"+
-  "<li>横3列と斜め2列に同じ図柄が3つ以上並ぶと配当。</li>"+
+  "<li>横3列に同じ図柄が3つ以上並ぶと配当。斜めは配当になりません。</li>"+
   "<li>低確率で最後のリールが長く回ると、ダイヤ5個の超当たりの合図です。</li>"+
   "<li>ワイルドはボーナス以外の図柄の代わりになります。</li>"+
   "<li>ボーナス図柄3個以上で無料回転10回、配当2倍です。</li>"+
@@ -550,10 +566,12 @@ function historyHTML(){
   return "<h3>直近の履歴</h3>"+rows;
 }
 
+document.addEventListener("pointerdown",unlockAudio,{passive:true});
+document.addEventListener("touchend",unlockAudio,{passive:true});
 $("spinBtn").addEventListener("click",spin);
 $("betDown").addEventListener("click",()=>{ if(state.betIndex>0){state.betIndex--;saveState();render();playButtonClick(false);} });
 $("betUp").addEventListener("click",()=>{ if(state.betIndex<BETS.length-1){state.betIndex++;saveState();render();playButtonClick(true);} });
-$("soundBtn").addEventListener("click",()=>{ state.sound=!state.sound;saveState();render(); if(state.sound)playButtonClick(true); });
+$("soundBtn").addEventListener("click",()=>{ state.sound=!state.sound;saveState();render(); if(state.sound){ unlockAudio(); playButtonClick(true); } });
 $("autoBtn").addEventListener("click",()=>{
   if(autoRemaining>0){ autoRemaining=0; render(); return; }
   autoRemaining = 10; render();
