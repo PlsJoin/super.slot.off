@@ -326,12 +326,18 @@ function animateReels(grid){
     const reels = [...$("reels").children];
     finalCells = [[],[],[]];
     let finished = 0;
-    const baseDurations = [1050,1400,1750,2150,2550];
+    const durations = [1200,1900,2600,3400,4300];
     const reach = [false,false,false,isReach(grid,3),isReach(grid,4)];
-    const durations = baseDurations.map((d,col)=> d + (col===3 && reach[col] ? 950 : col===4 && reach[col] ? 1500 : 0));
+    if(reach[3]){ durations[3] += 1500; durations[4] += 1500; }
+    if(reach[4]){ durations[4] += reach[3] ? 1200 : 1800; }
+    const decels = [650,700,750,850,950];
+    const startTime = performance.now();
     reels.forEach((reel,col)=>{
       const strip = reel.firstElementChild;
-      const extra = 20 + col*6 + (col===3 && reach[col] ? 16 : col===4 && reach[col] ? 24 : 0);
+      const duration = durations[col];
+      const decel = decels[col] + (reach[col] ? 350 : 0);
+      const accel = 300;
+      const extra = Math.max(6,Math.round(8*(duration-(accel+decel)/2)/1000));
       let html = "";
       for(let i=0;i<extra;i++) html += cellHTML(randomSymbol());
       for(let row=0;row<3;row++) html += cellHTML(grid[row][col]);
@@ -341,13 +347,40 @@ function animateReels(grid){
       strip.style.transform = "translateY(0)";
       reel.classList.remove("reach","stopped");
       reel.classList.add("spinning");
-      void strip.offsetHeight;
       const cellHeight = strip.children[0].getBoundingClientRect().height;
       const distance = extra * cellHeight;
-      const duration = durations[col];
-      strip.style.transition = "transform "+duration+"ms "+(reach[col] ? "cubic-bezier(.10,.55,.10,1)" : "cubic-bezier(.14,.68,.16,1)");
-      strip.style.transform = "translateY(-"+distance+"px)";
-      setTimeout(()=>{ reel.classList.remove("spinning"); },Math.max(0,duration - (reach[col] ? 750 : 420)));
+      const velocity = distance / (duration - (accel+decel)/2);
+      let blurCleared = false;
+      function frame(now){
+        const t = Math.min(duration, now - startTime);
+        let x;
+        if(t < accel){
+          const s = t/accel;
+          x = velocity*accel*(s/2 - Math.sin(Math.PI*s)/(2*Math.PI));
+        }else if(t < duration-decel){
+          x = velocity*(accel/2 + t-accel);
+        }else{
+          const s = (t-(duration-decel))/decel;
+          x = velocity*(accel/2 + duration-accel-decel) + velocity*decel*(s/2 + Math.sin(Math.PI*s)/(2*Math.PI));
+        }
+        strip.style.transform = "translateY(-"+x+"px)";
+        if(!blurCleared && t >= duration-decel*0.6){
+          blurCleared = true;
+          reel.classList.remove("spinning");
+        }
+        if(t < duration){
+          requestAnimationFrame(frame);
+        }else{
+          strip.style.transform = "translateY(-"+distance+"px)";
+          reel.classList.remove("reach","spinning");
+          reel.classList.add("stopped");
+          setTimeout(()=>reel.classList.remove("stopped"),320);
+          playReelStop(col);
+          finished++;
+          if(finished === 5) resolve();
+        }
+      }
+      requestAnimationFrame(frame);
       if(reach[col]){
         const startAt = durations[col-1] + 30;
         setTimeout(()=>{
@@ -355,19 +388,11 @@ function animateReels(grid){
           setMessage("リーチ");
           playReachSound();
         },startAt);
-        const ticks = Math.floor((duration - startAt) / 230);
+        const ticks = Math.floor((duration - startAt) / 260);
         for(let i=0;i<ticks;i++){
-          setTimeout(()=>playTick(i),startAt + 260 + i*230);
+          setTimeout(()=>playTick(i),startAt + 300 + i*260);
         }
       }
-      setTimeout(()=>{
-        reel.classList.remove("reach","spinning");
-        reel.classList.add("stopped");
-        setTimeout(()=>reel.classList.remove("stopped"),300);
-        playReelStop(col);
-        finished++;
-        if(finished === 5) resolve();
-      },duration + 30);
     });
   });
 }
