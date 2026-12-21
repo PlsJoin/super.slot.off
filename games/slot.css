@@ -273,3 +273,14 @@ th{color:var(--gold2);font-size:14px}
   .toggle{min-height:38px}
   .cell .name{font-size:9px}
 }
+
+.window{background:linear-gradient(180deg,#f4ecd7,#e6d9b8 48%,#f2e8cd)}
+.reel{transition:box-shadow .25s ease}
+.strip{transition:filter .4s ease}
+.reel.spinning .strip{filter:blur(1.3px) saturate(.82)}
+.reel.reach{box-shadow:inset 0 0 0 2px rgba(185,143,62,.95),inset 0 0 26px rgba(216,180,90,.55);animation:reach-pulse .48s ease-in-out infinite alternate}
+@keyframes reach-pulse{from{box-shadow:inset 0 0 0 2px rgba(185,143,62,.55),inset 0 0 12px rgba(216,180,90,.3)}to{box-shadow:inset 0 0 0 2px rgba(243,217,139,1),inset 0 0 34px rgba(216,180,90,.75)}}
+.reel.stopped{animation:reel-settle .28s ease-out}
+@keyframes reel-settle{0%{transform:translateY(0)}35%{transform:translateY(3px)}70%{transform:translateY(-1px)}100%{transform:translateY(0)}}
+.cell svg{max-width:74%;filter:drop-shadow(0 2px 2px rgba(58,42,18,.28))}
+.lights i{opacity:.75}
