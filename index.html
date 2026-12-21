@@ -119,6 +119,18 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
 .modal p,.modal li{font-size:14px;line-height:1.8;color:#e8e4d2}
 .modal ul{margin:4px 0;padding-left:1.3em}
 .credit-mark{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;background:#000;color:#fff;padding:6px 12px;font-size:13px;letter-spacing:.04em}
+.admin-open{min-height:38px;border:1px solid rgba(216,180,90,.4);background:rgba(255,255,255,.04);color:var(--gold2);padding:7px 14px;font-size:13px;font-weight:900;letter-spacing:.08em;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+@media(hover:hover){.admin-open:hover{background:rgba(216,180,90,.14)}}
+.admin-pass{width:100%;min-height:56px;border:1px solid rgba(243,217,139,.55);background:linear-gradient(180deg,#030504,#0a0f0c);color:#fff8dc;padding:10px;text-align:center;font-size:20px;font-weight:900;letter-spacing:.12em;box-shadow:inset 0 8px 18px rgba(0,0,0,.85);outline:none}
+.admin-pass:focus{border-color:var(--gold2)}
+.admin-counts{margin:0 0 16px;padding:12px 14px;border:1px solid rgba(216,180,90,.3);background:rgba(0,0,0,.32);font-size:14px;line-height:1.9;color:#e8e4d2}
+.admin-counts b{color:var(--gold2)}
+.admin-danger{width:100%;min-height:56px;margin-top:14px;border:1px solid #a33;background:linear-gradient(180deg,#7a1d16,#4d0f0a);color:#ffe9e4;font-size:17px;font-weight:1000;letter-spacing:.1em;box-shadow:0 5px 0 #2b0704,inset 0 1px 0 rgba(255,255,255,.2)}
+.admin-confirm{margin-top:16px;padding:14px;border:1px solid rgba(248,113,113,.55);background:rgba(127,29,29,.22)}
+.admin-confirm p{margin:0 0 12px;font-size:14px;line-height:1.75;color:#ffe9e4}
+.admin-confirm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-confirm-row .admin-danger{margin-top:0}
+.admin-cancel{min-height:56px;border:1px solid rgba(216,180,90,.4);background:rgba(255,255,255,.04);color:var(--gold2);font-size:16px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
 @media(max-width:640px){
   .app{gap:11px;padding:13px 12px calc(76px + env(safe-area-inset-bottom))}
   .brand{font-size:clamp(32px,10vw,42px)}
@@ -155,6 +167,7 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
   <header>
     <div class="brand">supercasino</div>
     <div class="spacer"></div>
+    <button class="admin-open" id="adminOpen" type="button">管理者</button>
   </header>
 
   <section class="counter" aria-label="残高">
@@ -333,6 +346,40 @@ a.game-card:active .start{transform:translateY(2px);filter:brightness(.92);box-s
       <input class="transfer-code" id="transferCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SC-0000000-000000-0000" aria-label="移行コード">
       <button class="deposit-action" id="useTransfer" type="button">移行コードを使う</button>
       <p class="deposit-msg" id="receiveMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="adminModalBg" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal deposit-modal">
+    <div class="deposit-head">
+      <div>
+        <p class="deposit-kicker">SUPERCASINO</p>
+        <h2 id="adminTitle">管理者</h2>
+        <p class="deposit-head-sub">この垢（この端末）のコード使用記録をリセットします。</p>
+      </div>
+      <button class="close" id="adminClose" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="deposit-body">
+      <div id="adminLogin">
+        <label class="code-label" for="adminPass">管理者パスワード</label>
+        <input class="admin-pass" id="adminPass" type="password" autocomplete="current-password" aria-label="管理者パスワード">
+        <button class="deposit-action" id="adminLoginBtn" type="button">ログイン</button>
+        <p class="deposit-msg" id="adminLoginMsg" aria-live="polite"></p>
+      </div>
+      <div id="adminPanel" hidden>
+        <div class="admin-counts" id="adminCounts"></div>
+        <p class="deposit-view-lead">リセットすると、この垢で使ったシリアルコードと移行コードが、もう一度使えるようになります。発行済みの移行コードも消えます。残高は変わりません。</p>
+        <button class="admin-danger" id="adminResetBtn" type="button">この垢のコードを全てリセット</button>
+        <div class="admin-confirm" id="adminConfirm" hidden>
+          <p>本当にリセットしますか。この垢のコード使用記録が全て消え、同じコードをもう一度使えるようになります。残高は変わりません。</p>
+          <div class="admin-confirm-row">
+            <button class="admin-cancel" id="adminResetCancel" type="button">やめる</button>
+            <button class="admin-danger" id="adminResetYes" type="button">リセットする</button>
+          </div>
+        </div>
+        <p class="deposit-msg" id="adminMsg" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 </div>
@@ -613,6 +660,107 @@ document.getElementById("useTransfer").addEventListener("click", function(){
   addBalance(parsed.amount);
   input.value = "";
   setMsg(receiveMsg, parsed.amount.toLocaleString("ja-JP") + "チップを残高に追加しました。", "ok");
+});
+const ADMIN_PASS_SHA256 = "88944c3edc8ccd2ab261e3b36ec2ed5a7f2f30f6de372f96fb5a56f812f18aa4";
+const adminModalBg = document.getElementById("adminModalBg");
+const adminLogin = document.getElementById("adminLogin");
+const adminPanel = document.getElementById("adminPanel");
+const adminPass = document.getElementById("adminPass");
+const adminLoginMsg = document.getElementById("adminLoginMsg");
+const adminMsg = document.getElementById("adminMsg");
+const adminConfirm = document.getElementById("adminConfirm");
+let adminUnlocked = false;
+let adminFails = 0;
+function loadUsedTransfers(){
+  try{
+    const used = JSON.parse(localStorage.getItem("supercasino-used-transfers") || "[]");
+    return Array.isArray(used) ? used : [];
+  }catch(e){ return []; }
+}
+function renderAdminCounts(){
+  let issued = "";
+  try{ issued = localStorage.getItem("supercasino-transfer-code") || ""; }catch(e){}
+  document.getElementById("adminCounts").innerHTML =
+    "使用済みシリアルコード <b>" + loadUsedSerials().length + "件</b><br>" +
+    "使用済み移行コード <b>" + loadUsedTransfers().length + "件</b><br>" +
+    "発行済みの移行コード <b>" + (issued ? "あり" : "なし") + "</b>";
+}
+function closeAdmin(){
+  adminUnlocked = false;
+  adminPass.value = "";
+  adminConfirm.hidden = true;
+  adminLogin.hidden = false;
+  adminPanel.hidden = true;
+  setMsg(adminLoginMsg, "", "");
+  setMsg(adminMsg, "", "");
+  adminModalBg.classList.remove("open");
+}
+document.getElementById("adminOpen").addEventListener("click", function(){
+  adminModalBg.classList.add("open");
+  adminPass.focus();
+});
+document.getElementById("adminClose").addEventListener("click", closeAdmin);
+adminModalBg.addEventListener("click", function(event){
+  if(event.target === adminModalBg) closeAdmin();
+});
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape" && adminModalBg.classList.contains("open")) closeAdmin();
+});
+async function sha256Hex(text){
+  const data = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest)).map(function(b){
+    return b.toString(16).padStart(2, "0");
+  }).join("");
+}
+async function tryAdminLogin(){
+  if(adminFails >= 5){
+    setMsg(adminLoginMsg, "試行回数が多すぎます。少し待ってから開き直してください。", "err");
+    return;
+  }
+  let hash = "";
+  try{ hash = await sha256Hex(adminPass.value); }catch(e){}
+  if(hash !== ADMIN_PASS_SHA256){
+    adminFails++;
+    adminPass.value = "";
+    setMsg(adminLoginMsg, "パスワードが違います。", "err");
+    adminPass.focus();
+    return;
+  }
+  adminUnlocked = true;
+  adminFails = 0;
+  adminPass.value = "";
+  setMsg(adminLoginMsg, "", "");
+  setMsg(adminMsg, "", "");
+  adminConfirm.hidden = true;
+  adminLogin.hidden = true;
+  adminPanel.hidden = false;
+  renderAdminCounts();
+}
+document.getElementById("adminLoginBtn").addEventListener("click", tryAdminLogin);
+adminPass.addEventListener("keydown", function(event){
+  if(event.key === "Enter") tryAdminLogin();
+});
+document.getElementById("adminResetBtn").addEventListener("click", function(){
+  if(!adminUnlocked) return;
+  setMsg(adminMsg, "", "");
+  adminConfirm.hidden = false;
+});
+document.getElementById("adminResetCancel").addEventListener("click", function(){
+  adminConfirm.hidden = true;
+});
+document.getElementById("adminResetYes").addEventListener("click", function(){
+  if(!adminUnlocked) return;
+  try{
+    localStorage.removeItem("supercasino-used-serials");
+    localStorage.removeItem("supercasino-used-transfers");
+    localStorage.removeItem("supercasino-transfer-code");
+  }catch(e){}
+  showIssuedTransfer("");
+  adminConfirm.hidden = true;
+  renderAdminCounts();
+  renderBalance();
+  setMsg(adminMsg, "この垢のコードを全てリセットしました。残高は変わっていません。", "ok");
 });
 renderBalance();
 window.addEventListener("pageshow", renderBalance);
